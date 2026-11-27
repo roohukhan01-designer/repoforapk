@@ -264,7 +264,10 @@ function hud(msg){
   $('#chips').innerHTML=S.act.map((c,k)=>`<span class="chip ${k==S.cur&&!S.over?'on':''} ${done(c)?'done':''}" style="--c:${COL[c]}">${esc(pn(c))}</span>`).join('');
   const d=$('#dice');d.style.setProperty('--c',COL[cc()]);d.disabled=!!(S.busy||S.roll!=null||!mine(cc())||S.over);
   S.act.forEach(c=>{const p=$('#pc'+c);if(p){p.classList.toggle('active',c===cc()&&!S.over);const st=p.querySelector('.match-player-state');if(st)st.textContent=c===cc()&&!S.over?'YOUR TURN':done(c)?'FINISHED':'READY'}});
-  const t=msg||(S.over?'Game over':pn(cc())+(bot()?' is thinking…':"'s turn — roll!"));$('#msg').textContent=t;sync(t)}
+  const t=msg||(S.over?'Game over':pn(cc())+(bot()?' is thinking…':"'s turn — roll!"));$('#msg').textContent=t;
+  const label=$('#turnLabel');if(label)label.textContent=S.over?'MATCH COMPLETE':bot()?'BOT IS THINKING':mine(cc())?'YOUR MOVE':pn(cc()).toUpperCase()+' TO MOVE';
+  const hint=$('#gameHint');if(hint)hint.textContent=S.over?'Match finished':S.roll!=null?(S.can.length?'Tap a glowing token':'Move in progress'):mine(cc())?'Tap ROLL to play':bot()?'Waiting for bot move':'Waiting for '+pn(cc());
+  sync(t)}
 async function roll(){
   if(NET.m==2){if(mine(cc())&&!S.busy&&S.roll==null&&!S.over)NET.ws.send('{"t":"roll"}');return}
   if(S.busy||S.roll!=null||S.over)return;S.busy=true;if(A)A.vib(18);const d=$('#dice'),c=cc();hud(' ');d.classList.add('roll');if(NET.m==1&&A)A.broadcast('{"t":"x","k":"roll"}');
