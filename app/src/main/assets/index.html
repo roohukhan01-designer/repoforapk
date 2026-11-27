@@ -119,6 +119,45 @@ input::placeholder{color:#9cadd1}
 .action,.go{background:linear-gradient(135deg,#ffe18a,#f5b83d 55%,#dc851c);color:#422706;box-shadow:0 8px 22px #b779263d;border:1px solid #ffe9ae}
 .action.secondary{background:#26375d;border-color:#52638d;color:#eef2ff}
 button:focus-visible,input:focus-visible{outline-color:#f3c96f}
+
+/* Full-screen Ludo match layout and clear turn guidance */
+body.game-screen{height:100dvh;min-height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#354b86 0%,#24396e 48%,#111d43 100%)}
+body.game-screen #app{height:100dvh;min-height:0;max-width:620px;padding:calc(5px + env(safe-area-inset-top,0px)) 9px calc(6px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:clamp(4px,1vh,9px);overflow:hidden}
+body.game-screen .top{flex:0 0 34px;min-height:34px;margin:0;gap:8px}
+body.game-screen .top .ghost{padding:6px 10px;font-size:10px;border-radius:10px}
+body.game-screen .chips{display:none}
+.match-turn-label{flex:1;text-align:center;color:#ffe18a;font-size:10px;font-weight:1000;letter-spacing:2px;text-shadow:0 0 12px #ffcf5780}
+body.game-screen .match-roster{flex:0 0 auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0}
+body.game-screen .match-player{position:relative;min-height:51px;padding:6px 8px;border-radius:13px;gap:7px;border:1px solid color-mix(in srgb,var(--pc) 65%,#fff);transition:transform .2s,box-shadow .2s,border-color .2s;overflow:visible}
+body.game-screen .match-player.active{z-index:2;border:2px solid #ffe28a;transform:translateY(-1px);box-shadow:0 0 0 2px #ffcf5730,0 0 17px #ffcf5770,inset 0 1px #fff9;animation:activeSeatPulse 1.5s ease-in-out infinite}
+body.game-screen .match-player.active:after{content:"YOUR TURN";position:absolute;right:7px;top:-7px;padding:2px 6px;border-radius:99px;background:linear-gradient(180deg,#fff0a6,#f4b63a);color:#4b2b08;font-size:7px;font-weight:1000;letter-spacing:.5px;box-shadow:0 2px 7px #0005}
+body.game-screen .match-avatar{width:34px;height:34px;flex-basis:34px;font-size:16px}
+body.game-screen .match-player-name{font-size:11px}
+body.game-screen .match-player-meta{font-size:8px}
+body.game-screen .match-player-state{font-size:7px;letter-spacing:.5px}
+body.game-screen .match-player.active .match-player-state{color:#ffe28a}
+@keyframes activeSeatPulse{0%,100%{box-shadow:0 0 0 1px #ffcf5730,0 0 10px #ffcf5740,inset 0 1px #fff8}50%{box-shadow:0 0 0 3px #ffcf5740,0 0 22px #ffcf5790,inset 0 1px #fff}}
+body.game-screen .board-card{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:clamp(3px,1vw,7px);border-radius:16px;background:linear-gradient(145deg,#d9e5f2,#8fa6bf);border:1px solid #ffffffa8;box-shadow:0 9px 24px #08132f88,inset 0 1px #fff}
+body.game-screen .board-frame{width:min(100%,calc(100dvh - 215px));max-height:100%;aspect-ratio:1/1;padding:3px;border-radius:10px;background:#fff;box-shadow:0 3px 9px #0a173c55}
+body.game-screen .board-frame #bd{width:100%;height:100%;object-fit:contain;border-radius:7px}
+body.game-screen .match-roster.bottom{margin:0}
+body.game-screen .game-status{flex:0 0 auto;min-height:68px;margin:0;padding:7px 11px;border-radius:15px;gap:9px;background:linear-gradient(145deg,#263d73,#172852);border:1px solid #7187b8;box-shadow:0 5px 16px #08132f66}
+body.game-screen .turn-copy #msg{font-size:12px;margin-top:2px}
+body.game-screen .game-status .eyebrow{font-size:8px;letter-spacing:1.5px}
+body.game-screen .game-status .game-note{font-size:9px;margin:3px 0 0}
+body.game-screen #dice{width:57px;height:57px;border-radius:15px;border-width:2px;box-shadow:0 4px 0 #91500e,0 7px 14px #0005;background:linear-gradient(180deg,#fff0ad,#ffc33f 58%,#e98718);color:#4b2a08}
+body.game-screen #dice span{font-size:32px}
+body.game-screen #dice small{color:#71430d;font-size:7px}
+body.game-screen #dice:not(:disabled){animation:diceReadyPulse 1.35s ease-in-out infinite}
+@keyframes diceReadyPulse{0%,100%{box-shadow:0 4px 0 #91500e,0 0 0 0 #ffcf5700,0 7px 14px #0005}50%{box-shadow:0 4px 0 #91500e,0 0 0 7px #ffcf5728,0 7px 18px #0007}}
+body.game-screen #dice.roll{animation:tum .18s linear infinite}
+body.game-screen .tk{transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+body.game-screen .tk.can{filter:drop-shadow(0 0 3px #ffd65e)}
+body.game-screen .tk.can .ring{stroke:#ffca42;stroke-width:.13;opacity:1;animation:legalTokenPulse .75s ease-in-out infinite alternate}
+@keyframes legalTokenPulse{from{opacity:.35;stroke-width:.08}to{opacity:1;stroke-width:.2}}
+@media(max-height:690px){body.game-screen #app{gap:3px}body.game-screen .match-player{min-height:44px;padding:4px 6px}body.game-screen .match-avatar{width:29px;height:29px;flex-basis:29px}body.game-screen .game-status{min-height:58px;padding:5px 9px}body.game-screen #dice{width:49px;height:49px}body.game-screen #dice span{font-size:27px}body.game-screen .board-frame{width:min(100%,calc(100dvh - 185px))}}
+@media(max-width:360px){body.game-screen .match-player{gap:5px;padding:4px 5px}body.game-screen .match-player-name{font-size:10px}body.game-screen .match-player-meta{font-size:7px}body.game-screen .match-avatar{width:27px;height:27px;flex-basis:27px}}
+@media(orientation:landscape){body.game-screen #app{max-width:900px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:32px 1fr 1fr 60px;gap:5px}body.game-screen .top{grid-column:1/3}body.game-screen .match-roster{grid-column:1;grid-template-columns:1fr;align-content:center}body.game-screen .board-card{grid-column:2;grid-row:2/4;grid-column-start:2}body.game-screen .match-roster.bottom{grid-column:1;grid-row:3}body.game-screen .game-status{grid-column:1/3;grid-row:4}body.game-screen .board-frame{width:min(100%,calc(100dvh - 55px))}}
 </style>
 </head><body><div id="app"></div><div id="splash" aria-label="Ludo Night loading"><div class="splash-mark"><svg viewBox="0 0 100 100" role="img" aria-label="Ludo board icon"><rect x="8" y="8" width="84" height="84" rx="12" fill="#fff"/><path d="M12 12h38v38H12z" fill="#e84b57"/><path d="M50 12h38v38H50z" fill="#24b875"/><path d="M12 50h38v38H12z" fill="#3686ee"/><path d="M50 50h38v38H50z" fill="#f4bd32"/><path d="M50 38 62 50 50 62 38 50z" fill="#fff"/><circle cx="31" cy="31" r="7" fill="#fff"/><circle cx="69" cy="31" r="7" fill="#fff"/><circle cx="31" cy="69" r="7" fill="#fff"/><circle cx="69" cy="69" r="7" fill="#fff"/></svg></div><div class="splash-title">LUDO NIGHT</div><div class="splash-sub">ROYAL BOARD • LIVE PLAY</div><div class="splash-loader"></div><div class="splash-credit">BY ROOHU</div></div>
 <script>
@@ -140,6 +179,7 @@ const seatRow=(s,i)=>s.on?`<div class=seat style="--c:${COL[i]}"><span class=dot
 
 let activeTab='home';
 function shell(content,tab=activeTab){
+  document.body.classList.remove('game-screen');
   const nav=[['home','⌂','Home'],['local','♟','Local'],['host','◉','Host'],['join','↗','Join'],['settings','⚙','Settings']];
   app.innerHTML=`<header class=brandbar><div class=brand><div class=brandmark>♟</div><div><div class=brandname>LUDO NIGHT</div><div class=brandmeta>Classic board · Real play</div></div></div><div class=profile-pill>● ${NET.m==1?'HOST ONLINE':NET.m==2?'ROOM CONNECTED':'OFFLINE READY'}</div></header>${content}<nav class=nav>${nav.map(([id,ic,label])=>`<button class="${tab==id?'active':''}" onclick="showTab('${id}')"><span>${ic}</span>${label}</button>`).join('')}</nav>`;
 }
@@ -192,6 +232,7 @@ function start(){
   S={act:seats.map((s,i)=>s.on?i:-1).filter(i=>i>=0),t:[0,1,2,3].map(()=>[-1,-1,-1,-1]),cur:0,roll:null,sixes:0,busy:false,can:[],rank:[],el:[[],[],[],[]]};
   bc('start',{act:S.act});build()}
 function build(){
+  document.body.classList.add('game-screen');
   let cells='',st='';
   PATH.forEach(([r,c],a)=>{const ci=ST.indexOf(a);cells+=`<rect x=${c} y=${r} width=1 height=1 fill="${ci>=0?COL[ci]:'#fff'}" stroke="#c9cbe0" stroke-width=".04"/>`;if(SAFE.has(a)&&ci<0)cells+=`<text x=${c+.5} y=${r+.55} font-size=".7" text-anchor="middle" dominant-baseline="central" fill="#9aa0c6">★</text>`});
   HOME.forEach(([r,c,dr,dc],i)=>{for(let k=0;k<5;k++)cells+=`<rect x=${c+dc*k} y=${r+dr*k} width=1 height=1 fill="${COL[i]}" opacity=".85" stroke="#fff" stroke-width=".04"/>`});
@@ -201,11 +242,11 @@ function build(){
   const roster=SS(),icons=['👨🏻','👩🏻','👨🏽','👩🏽'];
   const playerCard=c=>`<div class="match-player ${c===cc()?'active':''}" id="pc${c}" style="--pc:${COL[c]}"><div class=match-avatar>${icons[c]}</div><div class=match-player-copy><div class=match-player-name>${esc(roster[c].n||C[c].n)}</div><div class=match-player-meta>${C[c].n} · ${roster[c].b?'BOT':(NET.m&&roster[c].r!=null?'ONLINE':(c===NET.me?'YOU':'PLAYER'))}</div><div class=match-player-state>${c===cc()?'YOUR TURN':'READY'}</div></div><span class=voice>${roster[c].b?'🤖':'◖))'}</span></div>`;
   const topPlayers=S.act.slice(0,2).map(playerCard).join(''),bottomPlayers=S.act.slice(2).map(playerCard).join('');
-  app.innerHTML=`<div class=top><button class=ghost onclick="leave()">‹ Exit</button><div id=chips class=chips></div><button class=ghost id=snd onclick="mute=!mute;localStorage.setItem('ludoMute',mute?'1':'0');this.textContent=mute?'🔇':'🔊'" aria-label="Toggle sound">${mute?'🔇':'🔊'}</button></div>
+  app.innerHTML=`<div class=top><button class=ghost onclick="leave()">‹ EXIT</button><div class=match-turn-label id=turnLabel>YOUR MOVE</div><button class=ghost id=snd onclick="mute=!mute;localStorage.setItem('ludoMute',mute?'1':'0');this.textContent=mute?'🔇':'🔊'" aria-label="Toggle sound">${mute?'🔇':'🔊'}</button></div>
   <div class=match-roster>${topPlayers}</div>
-  <section class=board-card><div class=board-heading><div><div class=eyebrow>MATCH IN PROGRESS</div><strong>THE LUDO BOARD</strong></div><span class=board-live><i></i> LIVE</span></div><div class=board-frame><svg id=bd viewBox="0 0 15 15"><rect width=15 height=15 fill="#fff"/>${yards}${cells}${cen}${tks}</svg></div><div class=board-legend><span><i style="--c:#ef4b5a"></i>Ruby</span><span><i style="--c:#27b97a"></i>Emerald</span><span><i style="--c:#f5b82e"></i>Amber</span><span><i style="--c:#3d8bfd"></i>Sapphire</span></div></section>
+  <section class=board-card><div class=board-frame><svg id=bd viewBox="0 0 15 15"><rect width=15 height=15 fill="#fff"/>${yards}${cells}${cen}${tks}</svg></div></section>
   <div class="match-roster bottom">${bottomPlayers}</div>
-  <div class=game-status><div class=turn-copy><div class=eyebrow>PLAYER TURN</div><div id=msg></div><div class=game-note>Roll the dice, then tap a glowing token.</div></div><button id=dice onclick="roll()" aria-label="Roll dice"><span>⚀</span><small>ROLL</small></button></div>`;
+  <div class=game-status><div class=turn-copy><div class=eyebrow id=turnEyebrow>PLAYER TURN</div><div id=msg></div><div class=game-note id=gameHint>Roll the dice, then tap a glowing token.</div></div><button id=dice onclick="roll()" aria-label="Roll dice"><span>⚀</span><small>ROLL</small></button></div>`;
   S.act.forEach(c=>{for(let i=0;i<4;i++)S.el[c][i]=$('#t'+c+i)});
   upd();hud();if(bot())setTimeout(roll,800)}
 const SS=()=>NET.m==2?RS:seats,cc=()=>S.act[S.cur],pn=c=>SS()[c].n,bot=()=>NET.m!=2&&!!seats[cc()].b,done=c=>S.rank.includes(c),rem=c=>NET.m==1&&seats[c].r!=null,mine=c=>NET.m==2?c==NET.me:!seats[c].b&&!rem(c);
@@ -291,6 +332,7 @@ function join(){const ip=$('#ip').value.trim(),nm=$('#jn').value.trim()||'Guest'
 
 
 function lobbyC(){
+ document.body.classList.remove('game-screen');
  const people=RS.map((s,i)=>s.on?`<div class=seat style="--c:${COL[i]}"><span class=dot>${C[i].s}</span><b style="flex:1">${esc(s.n)}</b>${i==NET.me?'<span class=tag>You</span>':s.b?'<span class=tag>Bot</span>':'<span class=tag>Player</span>'}</div>`:'').join('');
  app.innerHTML=`<header class=brandbar><div class=brand><div class=brandmark>♟</div><div><div class=brandname>LUDO NIGHT</div><div class=brandmeta>Private room</div></div></div><div class=profile-pill>● CONNECTED</div></header>
  <section class=hero><div class=eyebrow>CONNECTED SUCCESSFULLY</div><h1>You’re in<br>the game.</h1><p>Stay on this screen. The host will start the match when everyone is ready.</p></section>
