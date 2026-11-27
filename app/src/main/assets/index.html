@@ -174,6 +174,11 @@ body.game-screen .tk.captured{animation:tokenCaptured .72s cubic-bezier(.2,.8,.3
 .game-celebrate{position:fixed;inset:0;z-index:29;pointer-events:none;background:radial-gradient(circle at center,#ffe18a55,transparent 58%);animation:celebrateFlash .65s ease-out forwards}
 @keyframes celebrateFlash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
 body.game-screen .game-note{display:none!important}
+
+body.game-screen #dice{position:relative;z-index:4;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
+body.game-screen #dice:disabled{cursor:default;filter:saturate(.55)}
+body.game-screen .match-player.active .match-avatar{animation:avatarTurnGlow 1.35s ease-in-out infinite alternate}
+@keyframes avatarTurnGlow{from{filter:drop-shadow(0 0 0 #ffda72)}to{filter:drop-shadow(0 0 8px #ffda72)}}
 </style>
 </head><body><div id="app"></div><div id="splash" aria-label="Ludo Night loading"><div class="splash-mark"><svg viewBox="0 0 100 100" role="img" aria-label="Ludo board icon"><rect x="8" y="8" width="84" height="84" rx="12" fill="#fff"/><path d="M12 12h38v38H12z" fill="#e84b57"/><path d="M50 12h38v38H50z" fill="#24b875"/><path d="M12 50h38v38H12z" fill="#3686ee"/><path d="M50 50h38v38H50z" fill="#f4bd32"/><path d="M50 38 62 50 50 62 38 50z" fill="#fff"/><circle cx="31" cy="31" r="7" fill="#fff"/><circle cx="69" cy="31" r="7" fill="#fff"/><circle cx="31" cy="69" r="7" fill="#fff"/><circle cx="69" cy="69" r="7" fill="#fff"/></svg></div><div class="splash-title">LUDO NIGHT</div><div class="splash-sub">ROYAL BOARD • LIVE PLAY</div><div class="splash-loader"></div><div class="splash-credit">BY ROOHU</div></div>
 <script>
@@ -262,7 +267,8 @@ function build(){
   <div class=match-roster>${topPlayers}</div>
   <section class=board-card><div class=board-frame><svg id=bd viewBox="0 0 15 15"><rect width=15 height=15 fill="#fff"/>${yards}${cells}${cen}${tks}</svg></div></section>
   <div class="match-roster bottom">${bottomPlayers}</div>
-  <div class=game-status><div class=turn-copy><div class=eyebrow id=turnEyebrow>PLAYER TURN</div><div id=msg></div><div class=game-note id=gameHint>Roll the dice, then tap a glowing token.</div></div><button id=dice onclick="roll()" aria-label="Roll dice"><span>⚀</span><small>ROLL</small></button></div>`;
+  <div class=game-status><div class=turn-copy><div class=eyebrow id=turnEyebrow>PLAYER TURN</div><div id=msg></div><div class=game-note id=gameHint>Roll the dice, then tap a glowing token.</div></div><button type=button id=dice aria-label="Roll dice"><span>⚀</span><small>ROLL</small></button></div>`;
+  const diceButton=$('#dice');diceButton.addEventListener('click',()=>{if(!diceButton.disabled)roll()},{passive:true});
   S.act.forEach(c=>{for(let i=0;i<4;i++)S.el[c][i]=$('#t'+c+i)});
   upd();hud();if(bot())setTimeout(roll,800)}
 const SS=()=>NET.m==2?RS:seats,cc=()=>S.act[S.cur],pn=c=>SS()[c].n,bot=()=>NET.m!=2&&!!seats[cc()].b,done=c=>S.rank.includes(c),rem=c=>NET.m==1&&seats[c].r!=null,mine=c=>NET.m==2?c==NET.me:!seats[c].b&&!rem(c);
