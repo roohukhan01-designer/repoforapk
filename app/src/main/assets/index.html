@@ -29,6 +29,19 @@
 .mod .btn2:active{transform:scale(.98)}
 @media(max-width:360px){.mod{padding:18px}.mod .row{grid-template-columns:1fr}}
 @media(min-width:520px){#app{padding-top:24px}.hero{padding:30px}.hero h1{font-size:37px}}@media(prefers-reduced-motion:reduce){.tk{transition:none}#dice.roll,.tk.can .ring{animation:none}}
+
+/* Premium home-screen polish: clear hierarchy, stronger play CTA and player table. */
+.home-hero{min-height:310px;padding:25px 22px 22px;background:radial-gradient(circle at 84% 25%,#1d7658 0,#174d46 20%,transparent 48%),linear-gradient(135deg,#123b38,#102b36 55%,#10243a);border-color:#286451}
+.home-hero h1{font-size:38px;line-height:1.02;letter-spacing:-1.7px;max-width:270px;margin:18px 0 10px;position:relative;z-index:1}
+.home-hero h1 em{font-style:normal;color:#70e8b8}.home-hero p{max-width:285px;font-size:12px;position:relative;z-index:1}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#6be8b7;box-shadow:0 0 0 4px #6be8b722;margin-right:5px}
+.hero-art{position:absolute;right:16px;top:54px;width:130px;height:130px;display:grid;place-items:center;opacity:.95}
+.art-ring{position:absolute;inset:8px;border:1px solid #83f2c344;border-radius:30px;transform:rotate(25deg);box-shadow:0 0 0 13px #83f2c30b,0 0 40px #3ce4a52b}
+.art-dice{font-size:72px;color:#e8fff4;text-shadow:0 8px 25px #031b19;transform:rotate(12deg)}.art-piece{position:absolute;right:4px;bottom:8px;font-size:32px;color:#7af0bd;text-shadow:0 4px 15px #041b18}
+.hero-actions{display:flex;align-items:center;gap:13px;margin-top:20px;position:relative;z-index:1}.hero-cta{background:linear-gradient(135deg,#8af2c7,#31d69c);color:#06271c;border-radius:13px;padding:12px 18px;font-weight:900;font-size:13px;box-shadow:0 8px 22px #051d183d}.hero-cta span{margin-left:12px;font-size:17px}.hero-caption{font-size:9px;letter-spacing:1px;color:#a7cabb;font-weight:800}.hero-caption i{font-style:normal;margin:0 4px;color:#6ee7b7}
+.feature{min-height:145px;padding:15px;border-radius:19px;transition:transform .16s,border-color .16s,background .16s}.feature:active{transform:translateY(1px) scale(.985)}.feature .ico{width:40px;height:40px;border-radius:14px;background:#24445a;font-size:21px}.feature.primary .ico{background:#24634e;color:#91f3c8}.feature strong{font-size:14px;letter-spacing:-.2px}.feature small{min-height:30px}.feature-link{display:block;margin-top:9px;color:#70e6b7;font-size:10px;font-weight:850;letter-spacing:.2px}
+.table-panel{padding:16px}.table-head{display:flex;align-items:center;justify-content:space-between}.table-count{font-size:24px;font-weight:900;color:#74e8b9}.table-count small{font-size:11px;color:#8da4b8}.player-strip{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}.player-chip{display:flex;align-items:center;gap:6px;padding:7px 9px;background:#0c1a2a;border:1px solid #2c4359;border-radius:99px;font-size:10px;font-weight:750;color:#dce8f1}.player-chip i{font-style:normal;color:var(--c);font-size:12px}.table-panel .action{margin-top:12px}.table-panel .action span{float:right}.resume-home{margin-top:2px}
+@media(max-width:390px){.home-hero{padding:22px 18px}.home-hero h1{font-size:34px}.hero-art{right:4px;top:62px;width:108px;height:108px}.art-dice{font-size:60px}.feature{min-height:139px;padding:13px}}
 </style></head><body><div id="app"></div>
 <script>
 const C=[{n:'Ruby',s:'●'},{n:'Emerald',s:'▲'},{n:'Amber',s:'■'},{n:'Sapphire',s:'◆'}],COL=['#ef4b5a','#27b97a','#f5b82e','#3d8bfd'];
@@ -82,15 +95,15 @@ function lobby(){
  else if(activeTab==='host')content=hostPage;
  else if(activeTab==='join')content=joinPage;
  else if(activeTab==='settings')content=settings;
- else content=`<section class=hero><div class=eyebrow>YOUR GAME NIGHT STARTS HERE</div><h1>One board.<br>Everyone plays.</h1><p>Bring your friends together for a proper Ludo match. Play locally, challenge the bots or connect over your Wi-Fi.</p></section>
- <div class=section-head><h2>Choose how to play</h2><span>SELECT A MODE</span></div>
+ else content=`<section class="hero home-hero"><div class=eyebrow><span class=live-dot></span> YOUR GAME NIGHT STARTS HERE</div><div class=hero-art aria-hidden=true><div class=art-ring></div><div class=art-dice>⚄</div><div class=art-piece>♟</div></div><h1>Make tonight<br><em>game night.</em></h1><p>Classic Ludo. Real competition. Bring your people together on one board — online-free and ready to play.</p><div class=hero-actions><button class=hero-cta onclick="showTab('local')">Play now <span>→</span></button><div class=hero-caption>2–4 PLAYERS <i>•</i> OFFLINE READY</div></div></section>
+ <div class=section-head><h2>Choose your table</h2><span>4 WAYS TO PLAY</span></div>
  <div class=feature-grid>
- <button class="feature primary" onclick="showTab('local')"><span class=ico>♟</span><div><strong>Local game</strong><small>Pass the phone · 2–4 players</small></div></button>
- <button class=feature onclick="showTab('host')"><span class=ico>◉</span><div><strong>Host a room</strong><small>Create a private Wi-Fi room</small></div></button>
- <button class=feature onclick="showTab('join')"><span class=ico>↗</span><div><strong>Join a room</strong><small>Connect using host address</small></div></button>
- <button class=feature onclick="showTab('settings')"><span class=ico>⚙</span><div><strong>Settings</strong><small>Sound, bots and saved games</small></div></button></div>
+ <button class="feature primary" onclick="showTab('local')"><span class=ico>♟</span><div><strong>Pass & play</strong><small>One phone · 2–4 players</small><span class=feature-link>Set up match ↗</span></div></button>
+ <button class=feature onclick="showTab('host')"><span class=ico>◉</span><div><strong>Host a room</strong><small>Start a private Wi-Fi game</small><span class=feature-link>Open room ↗</span></div></button>
+ <button class=feature onclick="showTab('join')"><span class=ico>↗</span><div><strong>Join friends</strong><small>Enter a host address</small><span class=feature-link>Connect ↗</span></div></button>
+ <button class=feature onclick="showTab('settings')"><span class=ico>⚙</span><div><strong>Game settings</strong><small>Sound, bots and saved games</small><span class=feature-link>Customize ↗</span></div></button></div>
  <div class=section-head><h2>Your table</h2><span>${n} / 4 SEATS</span></div>
- <div class=panel><div class=panel-title>Current players</div><p class=panel-copy>${seats.filter(s=>s.on).map(s=>esc(s.n)+(s.b?' · Bot':'')).join('  •  ')}</p><button class="action secondary" onclick="showTab('local')">Manage players</button></div>${sv?'<button class="action secondary" onclick="resume()">↻ Continue saved match</button>':''}`;
+ <div class="panel table-panel"><div class=table-head><div><div class=panel-title>Ready to roll</div><p class=panel-copy>Players currently at your table</p></div><span class=table-count>${n}<small>/4</small></span></div><div class=player-strip>${seats.filter(s=>s.on).map((s)=>`<span class=player-chip><i style="--c:${COL[seats.indexOf(s)]}">${C[seats.indexOf(s)].s}</i>${esc(s.n)}${s.b?' · BOT':''}</span>`).join('')}</div><button class="action secondary" onclick="showTab('local')">Manage players <span>→</span></button></div>${sv?'<button class="action secondary resume-home" onclick="resume()">↻ Continue saved match</button>':''}`;
  shell(content,activeTab);bc('lobby');
 }
 function add(b){const i=seats.findIndex(s=>!s.on);if(i<0)return;seats[i]={on:1,n:b?'Bot '+C[i].n:'Player '+(i+1),b};save();lobby()}
