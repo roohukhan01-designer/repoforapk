@@ -158,6 +158,22 @@ body.game-screen .tk.can .ring{stroke:#ffca42;stroke-width:.13;opacity:1;animati
 @media(max-height:690px){body.game-screen #app{gap:3px}body.game-screen .match-player{min-height:44px;padding:4px 6px}body.game-screen .match-avatar{width:29px;height:29px;flex-basis:29px}body.game-screen .game-status{min-height:58px;padding:5px 9px}body.game-screen #dice{width:49px;height:49px}body.game-screen #dice span{font-size:27px}body.game-screen .board-frame{width:min(100%,calc(100dvh - 185px))}}
 @media(max-width:360px){body.game-screen .match-player{gap:5px;padding:4px 5px}body.game-screen .match-player-name{font-size:10px}body.game-screen .match-player-meta{font-size:7px}body.game-screen .match-avatar{width:27px;height:27px;flex-basis:27px}}
 @media(orientation:landscape){body.game-screen #app{max-width:900px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:32px 1fr 1fr 60px;gap:5px}body.game-screen .top{grid-column:1/3}body.game-screen .match-roster{grid-column:1;grid-template-columns:1fr;align-content:center}body.game-screen .board-card{grid-column:2;grid-row:2/4;grid-column-start:2}body.game-screen .match-roster.bottom{grid-column:1;grid-row:3}body.game-screen .game-status{grid-column:1/3;grid-row:4}body.game-screen .board-frame{width:min(100%,calc(100dvh - 55px))}}
+
+/* Gameplay motion, capture and celebration effects */
+body.game-screen #dice:not(:disabled){animation:diceReadyPulse 1.35s ease-in-out infinite}
+body.game-screen #dice.roll{animation:diceSpin .16s linear infinite!important;transform-origin:50% 50%;pointer-events:none}
+@keyframes diceSpin{to{transform:rotate(360deg) scale(.9)}}
+body.game-screen .tk{transform-box:fill-box;transform-origin:center;transition:transform .18s cubic-bezier(.2,.75,.25,1),filter .18s}
+body.game-screen .tk.can{filter:drop-shadow(0 0 5px #ffe27b);cursor:pointer}
+body.game-screen .tk.can .ring{fill:#ffd45c33;stroke:#ffe08a;stroke-width:.14;opacity:1;animation:legalTokenPulse .65s ease-in-out infinite alternate}
+body.game-screen .tk.moving{filter:drop-shadow(0 0 7px #fff4a0);z-index:5}
+body.game-screen .tk.captured{animation:tokenCaptured .72s cubic-bezier(.2,.8,.3,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes tokenCaptured{0%{opacity:1;filter:drop-shadow(0 0 3px #fff)}35%{opacity:1;filter:drop-shadow(0 0 14px #ffdc63);transform:scale(1.55) rotate(18deg)}100%{opacity:0;transform:scale(.12) rotate(110deg)}}
+.capture-burst{position:fixed;z-index:30;pointer-events:none;width:90px;height:90px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff8b8 0%,#ffd34a88 18%,#ff8b2470 35%,transparent 70%);animation:captureBurst .48s ease-out forwards}
+@keyframes captureBurst{0%{opacity:0;scale:.15}35%{opacity:1;scale:1.15}100%{opacity:0;scale:1.8}}
+.game-celebrate{position:fixed;inset:0;z-index:29;pointer-events:none;background:radial-gradient(circle at center,#ffe18a55,transparent 58%);animation:celebrateFlash .65s ease-out forwards}
+@keyframes celebrateFlash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+body.game-screen .game-note{display:none!important}
 </style>
 </head><body><div id="app"></div><div id="splash" aria-label="Ludo Night loading"><div class="splash-mark"><svg viewBox="0 0 100 100" role="img" aria-label="Ludo board icon"><rect x="8" y="8" width="84" height="84" rx="12" fill="#fff"/><path d="M12 12h38v38H12z" fill="#e84b57"/><path d="M50 12h38v38H50z" fill="#24b875"/><path d="M12 50h38v38H12z" fill="#3686ee"/><path d="M50 50h38v38H50z" fill="#f4bd32"/><path d="M50 38 62 50 50 62 38 50z" fill="#fff"/><circle cx="31" cy="31" r="7" fill="#fff"/><circle cx="69" cy="31" r="7" fill="#fff"/><circle cx="31" cy="69" r="7" fill="#fff"/><circle cx="69" cy="69" r="7" fill="#fff"/></svg></div><div class="splash-title">LUDO NIGHT</div><div class="splash-sub">ROYAL BOARD • LIVE PLAY</div><div class="splash-loader"></div><div class="splash-credit">BY ROOHU</div></div>
 <script>
@@ -264,9 +280,9 @@ function hud(msg){
   $('#chips').innerHTML=S.act.map((c,k)=>`<span class="chip ${k==S.cur&&!S.over?'on':''} ${done(c)?'done':''}" style="--c:${COL[c]}">${esc(pn(c))}</span>`).join('');
   const d=$('#dice');d.style.setProperty('--c',COL[cc()]);d.disabled=!!(S.busy||S.roll!=null||!mine(cc())||S.over);
   S.act.forEach(c=>{const p=$('#pc'+c);if(p){p.classList.toggle('active',c===cc()&&!S.over);const st=p.querySelector('.match-player-state');if(st)st.textContent=c===cc()&&!S.over?'YOUR TURN':done(c)?'FINISHED':'READY'}});
-  const t=msg||(S.over?'Game over':pn(cc())+(bot()?' is thinking…':"'s turn — roll!"));$('#msg').textContent=t;
+  const t=msg||(S.over?'🏆 '+pn(S.rank[0]??cc())+' wins':bot()?'🤖 '+pn(cc()):pn(cc())+' • '+(mine(cc())?'YOUR TURN':'TURN'));$('#msg').textContent=t;
   const label=$('#turnLabel');if(label)label.textContent=S.over?'MATCH COMPLETE':bot()?'BOT IS THINKING':mine(cc())?'YOUR MOVE':pn(cc()).toUpperCase()+' TO MOVE';
-  const hint=$('#gameHint');if(hint)hint.textContent=S.over?'Match finished':S.roll!=null?(S.can.length?'Tap a glowing token':'Move in progress'):mine(cc())?'Tap ROLL to play':bot()?'Waiting for bot move':'Waiting for '+pn(cc());
+  const hint=$('#gameHint');if(hint)hint.textContent='';
   sync(t)}
 async function roll(){
   if(NET.m==2){if(mine(cc())&&!S.busy&&S.roll==null&&!S.over)NET.ws.send('{"t":"roll"}');return}
@@ -274,11 +290,11 @@ async function roll(){
   const iv=setInterval(()=>{d.querySelector('span').textContent='⚀⚁⚂⚃⚄⚅'[Math.random()*6|0];snd(300+Math.random()*200,.03)},90);await wait(650);clearInterval(iv);d.classList.remove('roll');
   const v=1+(Math.random()*6|0);S.roll=v;d.querySelector('span').textContent='⚀⚁⚂⚃⚄⚅'[v-1];snd(600,.15);if(NET.m==1&&A)A.broadcast('{"t":"x","k":"v","v":'+v+'}');
   S.sixes=v==6?S.sixes+1:0;
-  if(S.sixes==3){toast('Three sixes — turn lost');await wait(900);S.busy=false;S.sixes=0;return next(false)}
+  if(S.sixes==3){toast('THREE SIXES');await wait(900);S.busy=false;S.sixes=0;return next(false)}
   const m=legal(c,v);
-  if(!m.length){hud('No move possible');await wait(900);S.busy=false;return next(false)}
-  if(m.length==1||bot()){await wait(450);return move(c,bot()?best(c,m,v):m[0])}
-  S.busy=false;S.can=m;m.forEach(i=>S.el[c][i].classList.add('can'));hud('Tap a glowing token')}
+  if(!m.length){hud();await wait(700);S.busy=false;return next(false)}
+  if(m.length==1||bot()){await wait(350);return move(c,bot()?best(c,m,v):m[0])}
+  S.busy=false;S.can=m;m.forEach(i=>S.el[c][i].classList.add('can'));hud()}
 function legal(c,v){return[0,1,2,3].filter(i=>{const p=S.t[c][i];return p<56&&(p<0?v==6:p+v<=56)})}
 function thr(c,p){if(p<0||p>50)return 0;const a=(ST[c]+p)%52;if(SAFE.has(a))return 0;let n=0;S.act.forEach(d=>{if(d!=c)S.t[d].forEach(q=>{if(q>=0&&q<=50){const x=(a-(ST[d]+q)%52+52)%52;if(x>=1&&x<=6)n++}})});return n}
 function best(c,m,v){if(lvl==0)return m[Math.random()*m.length|0];let b=m[0],bs=-1e9;m.forEach(i=>{const p=S.t[c][i],np=p<0?0:p+v;let s=np*.3;if(lvl==2)s+=thr(c,p)*30-thr(c,np)*40;
@@ -286,16 +302,26 @@ function best(c,m,v){if(lvl==0)return m[Math.random()*m.length|0];let b=m[0],bs=
   if(np<=50){const a=(ST[c]+np)%52;if(SAFE.has(a))s+=25;else S.act.forEach(d=>{if(d!=c)S.t[d].forEach(q=>{if(q>=0&&q<=50&&(ST[d]+q)%52==a)s+=60})})}
   if(s>bs){bs=s;b=i}});return b}
 function pick(c,i){if(NET.m==2){if(c==NET.me&&cc()==c&&S.can.includes(i)&&!S.busy)NET.ws.send(JSON.stringify({t:'pick',i}));return}if(rem(c))return;if(S.can.includes(i)&&c==cc()&&!S.busy)move(c,i)}
+
+function captureBurst(el){if(!el)return;const r=el.getBoundingClientRect(),e=document.createElement('div');e.className='capture-burst';e.style.left=(r.left+r.width/2)+'px';e.style.top=(r.top+r.height/2)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),550)}
+function celebrateToken(el){if(el)el.classList.add('moving');const e=document.createElement('div');e.className='game-celebrate';document.body.appendChild(e);setTimeout(()=>e.remove(),750);snd(820,.22)}
 async function move(c,i){
   S.busy=true;S.can=[];S.act.forEach(x=>S.el[x].forEach(e=>e.classList.remove('can')));
-  if(S.t[c][i]<0){S.t[c][i]=0;upd();snd(520,.1);await wait(260)}
-  else for(let k=0;k<S.roll;k++){S.t[c][i]++;upd();snd(380+k*25,.05);await wait(170)}
-  const np=S.t[c][i];let cap=false;
-  if(np<=50){const a=(ST[c]+np)%52;if(!SAFE.has(a))S.act.forEach(d=>{if(d!=c)for(let j=0;j<4;j++){const q=S.t[d][j];if(q>=0&&q<=50&&(ST[d]+q)%52==a){S.t[d][j]=-1;cap=true}}})}
-  if(cap){A&&A.vib(70);snd(160,.3);toast('Captured!');await wait(150)}
-  upd();const fin=np==56;if(fin){snd(900,.25)}
-  if(S.t[c].every(p=>p==56)){S.rank.push(c);toast(pn(c)+' is home!')}
-  await wait(250);S.busy=false;next(S.roll==6||cap||fin)}
+  const token=S.el[c][i];if(token)token.classList.add('moving');
+  if(S.t[c][i]<0){S.t[c][i]=0;upd();snd(520,.1);await wait(300)}
+  else for(let k=0;k<S.roll;k++){S.t[c][i]++;upd();snd(380+k*25,.05);await wait(185)}
+  const np=S.t[c][i];let captured=[];
+  if(np<=50){const a=(ST[c]+np)%52;if(!SAFE.has(a))S.act.forEach(d=>{if(d!=c)for(let j=0;j<4;j++){const q=S.t[d][j];if(q>=0&&q<=50&&(ST[d]+q)%52==a)captured.push([d,j])}})}
+  if(captured.length){
+    captured.forEach(([d,j])=>{const victim=S.el[d][j];if(victim){victim.classList.remove('can');victim.classList.add('captured');setTimeout(()=>victim.classList.remove('captured'),850)}});
+    A&&A.vib(70);snd(160,.3);captureBurst(token);await wait(480);
+    captured.forEach(([d,j])=>{S.t[d][j]=-1});
+    upd();toast('CAPTURE!');
+  }
+  if(token)token.classList.remove('moving');
+  upd();const fin=np==56;if(fin){snd(900,.25);celebrateToken(token)}
+  if(S.t[c].every(p=>p==56)){S.rank.push(c);toast(pn(c)+' finished!');celebrateToken(token)}
+  await wait(260);S.busy=false;next(S.roll==6||captured.length>0||fin)}
 function next(extra){
   S.roll=null;if(S.act.length-S.rank.length<=1){S.act.forEach(c=>{if(!done(c))S.rank.push(c)});return end()}
   if(!(extra&&!done(cc()))){S.sixes=0;do{S.cur=(S.cur+1)%S.act.length}while(done(cc()))}
