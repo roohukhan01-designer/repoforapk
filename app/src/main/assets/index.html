@@ -45,6 +45,61 @@
 
 /* Premium in-match presentation and tactile dice feedback. */
 .board-card{padding:12px;background:linear-gradient(145deg,#14283d,#0d1a2b);border:1px solid #2d465d;border-radius:21px;box-shadow:0 14px 34px #0004}.board-heading{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 11px}.board-heading strong{display:block;margin-top:3px;font-size:13px;letter-spacing:1px}.board-live{display:flex;align-items:center;gap:6px;border:1px solid #28634e;background:#14372f;color:#80edbd;border-radius:99px;padding:6px 9px;font-size:9px;font-weight:900;letter-spacing:1px}.board-live i{width:6px;height:6px;border-radius:50%;background:#6ce5b2;box-shadow:0 0 0 3px #6ce5b222}.board-frame{padding:5px;border-radius:15px;background:linear-gradient(135deg,#e7f3f7,#8fa7b6);box-shadow:inset 0 0 0 1px #fff8,0 8px 18px #0003}.board-frame #bd{border:0;border-radius:10px;box-shadow:none;overflow:hidden}.board-legend{display:flex;justify-content:space-around;gap:4px;padding:11px 2px 1px}.board-legend span{display:flex;align-items:center;gap:5px;color:#a9bdcf;font-size:9px;font-weight:750}.board-legend i{width:7px;height:7px;border-radius:50%;background:var(--c)}.game-status{background:linear-gradient(135deg,#172d43,#102033);border-color:#34516b;padding:14px 15px}.turn-copy{min-width:0;flex:1}.turn-copy #msg{margin-top:4px}.game-status .game-note{text-align:left;margin:7px 0 0;line-height:1.35}#dice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:76px;height:76px;border-radius:19px;background:linear-gradient(145deg,#fff,#dce9ed);color:#152a3b;border:3px solid var(--c,#888);box-shadow:0 7px 0 #071321,0 11px 20px #0004;transition:transform .12s,box-shadow .12s}#dice span{font-size:43px;line-height:1}#dice small{font-size:8px;font-weight:1000;letter-spacing:1.4px;color:#52677a}#dice:active:not(:disabled){transform:translateY(4px);box-shadow:0 3px 0 #071321,0 6px 12px #0004}#dice:disabled{opacity:.55}#dice.roll{animation:tum .18s linear infinite}@media(max-width:360px){.board-card{padding:8px}.board-legend span{font-size:8px}.board-legend{gap:2px}#dice{width:66px;height:66px}#dice span{font-size:37px}}
+
+/* ROYALE LIVE visual system — royal blue, porcelain board, gold actions */
+:root{--bg:#101c43;--panel:#1b2c5a;--panel2:#24396d;--ink:#f7f8ff;--muted:#b4c1e0;--line:#526796;--green:#ffd15a;--gold:#ffca45;--gold2:#f28a16;--shadow:0 18px 45px #06102c88}
+body{background:radial-gradient(ellipse at 50% 34%,#354b86 0,#25396f 36%,#17264f 72%,#101b3d 100%);background-attachment:fixed;color:#fff}
+#app{max-width:520px;padding:17px 14px calc(26px + env(safe-area-inset-bottom,0px))}
+.brandbar{padding:9px 12px;border:1px solid #6279aa;background:linear-gradient(145deg,#273d73dd,#172750ee);border-radius:18px;box-shadow:0 8px 22px #09163255}
+.brandmark{background:linear-gradient(145deg,#ffe58a,#efa52b);color:#57330a;box-shadow:inset 0 2px 3px #fff9,0 5px 12px #080f2d66}
+.brandmeta{color:#c2cdec}.profile-pill{background:#172951;border-color:#7186b4;color:#e8edff}
+.hero,.home-hero{background:radial-gradient(circle at 80% 25%,#6178b5 0,transparent 42%),linear-gradient(145deg,#344b83,#1c2d5d 68%,#17254d);border:1px solid #8296c5;box-shadow:inset 0 1px #ffffff25,0 16px 35px #09163277}
+.home-hero h1 em{color:#ffda72}.eyebrow{color:#ffdb79}
+.live-dot{background:#ffce55;box-shadow:0 0 0 4px #ffce5528}
+.hero-art .art-ring{border-color:#ffdc7a66;box-shadow:0 0 0 13px #ffdc7a12,0 0 40px #ffca4540}
+.art-dice{color:#fff0c1;text-shadow:0 8px 25px #091632}
+.art-piece{color:#ffdc79}
+.hero-cta,.action,.go{background:linear-gradient(180deg,#ffe27c 0%,#ffbf36 48%,#ec8715 100%);color:#47270a;border:1px solid #fff0ae;box-shadow:inset 0 2px 2px #fff9,0 5px 0 #9d5011,0 11px 23px #07132c66}
+.hero-cta{border-radius:15px}.action{border-radius:14px}.action.secondary{background:linear-gradient(145deg,#2c4278,#1c2e5b);color:#f4f6ff;border:1px solid #667caf;box-shadow:inset 0 1px #ffffff20}.action.danger{background:linear-gradient(145deg,#713a54,#47243e);color:#ffd8e1;border-color:#a35b78;box-shadow:none}
+.feature,.panel{background:linear-gradient(150deg,#2a4077,#1a2c59 70%);border-color:#5b72a5;box-shadow:inset 0 1px #ffffff16,0 10px 24px #08152f55}
+.feature.primary{background:linear-gradient(145deg,#5a4a6c,#263a70);border-color:#e3b85c}
+.feature .ico{background:linear-gradient(145deg,#526ba4,#263d76);color:#ffdf83}
+.feature.primary .ico{background:linear-gradient(145deg,#ffe58a,#d98c23);color:#57330a}
+.feature-link,.table-count{color:#ffda76}
+.section-head span,.panel-copy,.feature small{color:#c0cbe5}
+.table-panel{background:linear-gradient(145deg,#263b70,#1a2c59)}
+.player-chip,.seat{background:#172951;border-color:#6076a6;color:#f4f6ff}
+.seat.empty{border-color:#6479a9;color:#b8c5e2}
+.dot{background:linear-gradient(145deg,color-mix(in srgb,var(--c) 55%,#fff),var(--c));color:#fff;box-shadow:inset 0 2px 4px #fff7,0 3px 8px #07132c66}
+input,select{background:#14254e;border-color:#6076a6;color:#fff}
+input::placeholder{color:#9cadd1}
+.tag{background:#354b7d;color:#fff}.nav{background:#111f45ed;border-color:#6579a8;box-shadow:0 12px 32px #07132c99}
+.nav button{color:#b0bedf}.nav button.active{background:linear-gradient(145deg,#ffe27c,#e99a25);color:#4c2c0b}
+.page-title h1{color:#fff}.back,.ghost{background:linear-gradient(145deg,#30477e,#1b2d5b);border-color:#6278a8;color:#fff}
+.board-card{background:linear-gradient(145deg,#30477e,#1a2c59);border:1px solid #9caed2;box-shadow:0 18px 40px #07132c99,inset 0 1px #ffffff40}
+.board-frame{background:linear-gradient(145deg,#fff8e7,#c4d1e8);padding:6px;border-radius:19px;box-shadow:inset 0 0 0 2px #fff,0 8px 20px #07132c77}
+.board-frame #bd{border-radius:12px}
+.board-heading strong{color:#fff;font-size:14px}.board-live{background:#174a42;border-color:#4ebf9a;color:#a5ffda}
+.board-legend span{color:#e2e9fb}
+.game-status{background:linear-gradient(145deg,#30477e,#1a2b58);border:1px solid #7186b5;box-shadow:inset 0 1px #ffffff20,0 8px 20px #08152f66}
+#dice{background:linear-gradient(145deg,#fff5d5,#e9efff);border:3px solid #ffcf57;color:#1c2c55;box-shadow:0 6px 0 #99571a,0 10px 18px #07132c77}
+#dice small{color:#8a5616}
+.ov{background:#07132ddd}.mod{background:linear-gradient(145deg,#30477e,#182a56);border-color:#8297c5}
+.mod .btn2{background:linear-gradient(180deg,#ffe27c,#ed941e);color:#4c2b09;box-shadow:0 5px 0 #99571a}.mod .btn2:last-child:not(:first-child){background:#263b70;color:#fff;border-color:#6379aa;box-shadow:none}
+.toast{background:#fff0c5;color:#39280d}
+.status-dot{background:#ffcf58;box-shadow:0 0 0 4px #ffcf5828}
+.setting-row{border-color:#526a9b}
+@media(max-width:390px){#app{padding-left:10px;padding-right:10px}.home-hero h1{font-size:34px}}
+/* Player identity panels inspired by the Royale reference */
+.match-roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 10px}
+.match-player{display:flex;align-items:center;gap:8px;min-width:0;padding:9px;border-radius:17px;background:linear-gradient(145deg,#2e4479,#182a55);border:1px solid color-mix(in srgb,var(--pc) 75%,#fff);box-shadow:inset 0 1px #ffffff2b,0 7px 16px #07132c66}
+.match-player.active{border:2px solid #ffdb70;box-shadow:0 0 0 2px #ffcf5730,0 0 18px #ffcf5750,inset 0 1px #fff8}
+.match-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#fff8,#fff0 42%),linear-gradient(145deg,var(--pc),#18274d);border:2px solid #e6edff;color:#fff;font-size:19px;font-weight:1000;text-shadow:0 2px 5px #0008;box-shadow:0 3px 9px #07132c77}
+.match-player-copy{min-width:0;flex:1}.match-player-name{font-size:12px;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.match-player-meta{font-size:9px;color:#d4def4;margin-top:3px}.match-player-state{font-size:8px;color:#ffdf85;font-weight:900;letter-spacing:.6px;margin-top:3px}
+.match-player .voice{font-size:15px;opacity:.9}
+.match-roster.bottom{margin:10px 0 0}
+.game-status{padding:12px 14px}
+@media(max-width:360px){.match-player{padding:7px;gap:6px}.match-avatar{width:34px;height:34px;flex-basis:34px;font-size:16px}.match-player-name{font-size:10px}}
 </style></head><body><div id="app"></div>
 <script>
 const C=[{n:'Ruby',s:'●'},{n:'Emerald',s:'▲'},{n:'Amber',s:'■'},{n:'Sapphire',s:'◆'}],COL=['#ef4b5a','#27b97a','#f5b82e','#3d8bfd'];
@@ -123,8 +178,13 @@ function build(){
   let yards='';YARD.forEach(([r,c],i)=>{yards+=`<rect x=${c} y=${r} width=6 height=6 fill="${COL[i]}"/><rect x=${c+1} y=${r+1} width=4 height=4 rx=.6 fill="#fff"/>`;[[2,2],[2,4],[4,2],[4,4]].forEach(([a,b])=>yards+=`<circle cx=${c+b} cy=${r+a} r=.55 fill="${COL[i]}" opacity=".2"/>`)});
   const cen=[[[6,6],[6,9]],[[6,6],[9,6]],[[9,6],[9,9]],[[6,9],[9,9]]].map((p,i)=>`<polygon points="${p[0]} ${p[1]} 7.5,7.5" fill="${COL[i]}"/>`).join('');
   let tks='';[0,1,2,3].forEach(c=>{if(!S.act.includes(c))return;for(let i=0;i<4;i++)tks+=`<g class=tk id=t${c}${i} onclick="pick(${c},${i})"><circle class=ring r=".52"/><circle r=".36" fill="${COL[c]}" stroke="#fff" stroke-width=".07"/><text>${C[c].s}</text></g>`});
+  const roster=SS(),icons=['👨🏻','👩🏻','👨🏽','👩🏽'];
+  const playerCard=c=>`<div class="match-player ${c===cc()?'active':''}" id="pc${c}" style="--pc:${COL[c]}"><div class=match-avatar>${icons[c]}</div><div class=match-player-copy><div class=match-player-name>${esc(roster[c].n||C[c].n)}</div><div class=match-player-meta>${C[c].n} · ${roster[c].b?'BOT':(NET.m&&roster[c].r!=null?'ONLINE':(c===NET.me?'YOU':'PLAYER'))}</div><div class=match-player-state>${c===cc()?'YOUR TURN':'READY'}</div></div><span class=voice>${roster[c].b?'🤖':'◖))'}</span></div>`;
+  const topPlayers=S.act.slice(0,2).map(playerCard).join(''),bottomPlayers=S.act.slice(2).map(playerCard).join('');
   app.innerHTML=`<div class=top><button class=ghost onclick="leave()">‹ Exit</button><div id=chips class=chips></div><button class=ghost id=snd onclick="mute=!mute;localStorage.setItem('ludoMute',mute?'1':'0');this.textContent=mute?'🔇':'🔊'" aria-label="Toggle sound">${mute?'🔇':'🔊'}</button></div>
+  <div class=match-roster>${topPlayers}</div><button class=ghost onclick="leave()">‹ Exit</button><div id=chips class=chips></div><button class=ghost id=snd onclick="mute=!mute;localStorage.setItem('ludoMute',mute?'1':'0');this.textContent=mute?'🔇':'🔊'" aria-label="Toggle sound">${mute?'🔇':'🔊'}</button></div>
   <section class=board-card><div class=board-heading><div><div class=eyebrow>MATCH IN PROGRESS</div><strong>THE LUDO BOARD</strong></div><span class=board-live><i></i> LIVE</span></div><div class=board-frame><svg id=bd viewBox="0 0 15 15"><rect width=15 height=15 fill="#fff"/>${yards}${cells}${cen}${tks}</svg></div><div class=board-legend><span><i style="--c:#ef4b5a"></i>Ruby</span><span><i style="--c:#27b97a"></i>Emerald</span><span><i style="--c:#f5b82e"></i>Amber</span><span><i style="--c:#3d8bfd"></i>Sapphire</span></div></section>
+  <div class="match-roster bottom">${bottomPlayers}</div>
   <div class=game-status><div class=turn-copy><div class=eyebrow>PLAYER TURN</div><div id=msg></div><div class=game-note>Roll the dice, then tap a glowing token.</div></div><button id=dice onclick="roll()" aria-label="Roll dice"><span>⚀</span><small>ROLL</small></button></div>`;
   S.act.forEach(c=>{for(let i=0;i<4;i++)S.el[c][i]=$('#t'+c+i)});
   upd();hud();if(bot())setTimeout(roll,800)}
@@ -142,6 +202,7 @@ function upd(){const cnt={};
 function hud(msg){
   $('#chips').innerHTML=S.act.map((c,k)=>`<span class="chip ${k==S.cur&&!S.over?'on':''} ${done(c)?'done':''}" style="--c:${COL[c]}">${esc(pn(c))}</span>`).join('');
   const d=$('#dice');d.style.setProperty('--c',COL[cc()]);d.disabled=!!(S.busy||S.roll!=null||!mine(cc())||S.over);
+  S.act.forEach(c=>{const p=$('#pc'+c);if(p){p.classList.toggle('active',c===cc()&&!S.over);const st=p.querySelector('.match-player-state');if(st)st.textContent=c===cc()&&!S.over?'YOUR TURN':done(c)?'FINISHED':'READY'}});
   const t=msg||(S.over?'Game over':pn(cc())+(bot()?' is thinking…':"'s turn — roll!"));$('#msg').textContent=t;sync(t)}
 async function roll(){
   if(NET.m==2){if(mine(cc())&&!S.busy&&S.roll==null&&!S.over)NET.ws.send('{"t":"roll"}');return}
