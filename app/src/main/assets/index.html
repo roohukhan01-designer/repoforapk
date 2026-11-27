@@ -42,6 +42,9 @@
 .feature{min-height:145px;padding:15px;border-radius:19px;transition:transform .16s,border-color .16s,background .16s}.feature:active{transform:translateY(1px) scale(.985)}.feature .ico{width:40px;height:40px;border-radius:14px;background:#24445a;font-size:21px}.feature.primary .ico{background:#24634e;color:#91f3c8}.feature strong{font-size:14px;letter-spacing:-.2px}.feature small{min-height:30px}.feature-link{display:block;margin-top:9px;color:#70e6b7;font-size:10px;font-weight:850;letter-spacing:.2px}
 .table-panel{padding:16px}.table-head{display:flex;align-items:center;justify-content:space-between}.table-count{font-size:24px;font-weight:900;color:#74e8b9}.table-count small{font-size:11px;color:#8da4b8}.player-strip{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}.player-chip{display:flex;align-items:center;gap:6px;padding:7px 9px;background:#0c1a2a;border:1px solid #2c4359;border-radius:99px;font-size:10px;font-weight:750;color:#dce8f1}.player-chip i{font-style:normal;color:var(--c);font-size:12px}.table-panel .action{margin-top:12px}.table-panel .action span{float:right}.resume-home{margin-top:2px}
 @media(max-width:390px){.home-hero{padding:22px 18px}.home-hero h1{font-size:34px}.hero-art{right:4px;top:62px;width:108px;height:108px}.art-dice{font-size:60px}.feature{min-height:139px;padding:13px}}
+
+/* Premium in-match presentation and tactile dice feedback. */
+.board-card{padding:12px;background:linear-gradient(145deg,#14283d,#0d1a2b);border:1px solid #2d465d;border-radius:21px;box-shadow:0 14px 34px #0004}.board-heading{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 11px}.board-heading strong{display:block;margin-top:3px;font-size:13px;letter-spacing:1px}.board-live{display:flex;align-items:center;gap:6px;border:1px solid #28634e;background:#14372f;color:#80edbd;border-radius:99px;padding:6px 9px;font-size:9px;font-weight:900;letter-spacing:1px}.board-live i{width:6px;height:6px;border-radius:50%;background:#6ce5b2;box-shadow:0 0 0 3px #6ce5b222}.board-frame{padding:5px;border-radius:15px;background:linear-gradient(135deg,#e7f3f7,#8fa7b6);box-shadow:inset 0 0 0 1px #fff8,0 8px 18px #0003}.board-frame #bd{border:0;border-radius:10px;box-shadow:none;overflow:hidden}.board-legend{display:flex;justify-content:space-around;gap:4px;padding:11px 2px 1px}.board-legend span{display:flex;align-items:center;gap:5px;color:#a9bdcf;font-size:9px;font-weight:750}.board-legend i{width:7px;height:7px;border-radius:50%;background:var(--c)}.game-status{background:linear-gradient(135deg,#172d43,#102033);border-color:#34516b;padding:14px 15px}.turn-copy{min-width:0;flex:1}.turn-copy #msg{margin-top:4px}.game-status .game-note{text-align:left;margin:7px 0 0;line-height:1.35}#dice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:76px;height:76px;border-radius:19px;background:linear-gradient(145deg,#fff,#dce9ed);color:#152a3b;border:3px solid var(--c,#888);box-shadow:0 7px 0 #071321,0 11px 20px #0004;transition:transform .12s,box-shadow .12s}#dice span{font-size:43px;line-height:1}#dice small{font-size:8px;font-weight:1000;letter-spacing:1.4px;color:#52677a}#dice:active:not(:disabled){transform:translateY(4px);box-shadow:0 3px 0 #071321,0 6px 12px #0004}#dice:disabled{opacity:.55}#dice.roll{animation:tum .18s linear infinite}@media(max-width:360px){.board-card{padding:8px}.board-legend span{font-size:8px}.board-legend{gap:2px}#dice{width:66px;height:66px}#dice span{font-size:37px}}
 </style></head><body><div id="app"></div>
 <script>
 const C=[{n:'Ruby',s:'●'},{n:'Emerald',s:'▲'},{n:'Amber',s:'■'},{n:'Sapphire',s:'◆'}],COL=['#ef4b5a','#27b97a','#f5b82e','#3d8bfd'];
@@ -121,8 +124,8 @@ function build(){
   const cen=[[[6,6],[6,9]],[[6,6],[9,6]],[[9,6],[9,9]],[[6,9],[9,9]]].map((p,i)=>`<polygon points="${p[0]} ${p[1]} 7.5,7.5" fill="${COL[i]}"/>`).join('');
   let tks='';[0,1,2,3].forEach(c=>{if(!S.act.includes(c))return;for(let i=0;i<4;i++)tks+=`<g class=tk id=t${c}${i} onclick="pick(${c},${i})"><circle class=ring r=".52"/><circle r=".36" fill="${COL[c]}" stroke="#fff" stroke-width=".07"/><text>${C[c].s}</text></g>`});
   app.innerHTML=`<div class=top><button class=ghost onclick="leave()">‹ Exit</button><div id=chips class=chips></div><button class=ghost id=snd onclick="mute=!mute;localStorage.setItem('ludoMute',mute?'1':'0');this.textContent=mute?'🔇':'🔊'" aria-label="Toggle sound">${mute?'🔇':'🔊'}</button></div>
-  <svg id=bd viewBox="0 0 15 15"><rect width=15 height=15 fill="#fff"/>${yards}${cells}${cen}${tks}</svg>
-  <div class=game-status><div><div class=eyebrow>PLAYER TURN</div><div id=msg></div><div class=game-note>Tap the dice to roll · Select a highlighted token</div></div><button id=dice onclick="roll()" aria-label="Roll dice">⚀</button></div>`;
+  <section class=board-card><div class=board-heading><div><div class=eyebrow>MATCH IN PROGRESS</div><strong>THE LUDO BOARD</strong></div><span class=board-live><i></i> LIVE</span></div><div class=board-frame><svg id=bd viewBox="0 0 15 15"><rect width=15 height=15 fill="#fff"/>${yards}${cells}${cen}${tks}</svg></div><div class=board-legend><span><i style="--c:#ef4b5a"></i>Ruby</span><span><i style="--c:#27b97a"></i>Emerald</span><span><i style="--c:#f5b82e"></i>Amber</span><span><i style="--c:#3d8bfd"></i>Sapphire</span></div></section>
+  <div class=game-status><div class=turn-copy><div class=eyebrow>PLAYER TURN</div><div id=msg></div><div class=game-note>Roll the dice, then tap a glowing token.</div></div><button id=dice onclick="roll()" aria-label="Roll dice"><span>⚀</span><small>ROLL</small></button></div>`;
   S.act.forEach(c=>{for(let i=0;i<4;i++)S.el[c][i]=$('#t'+c+i)});
   upd();hud();if(bot())setTimeout(roll,800)}
 const SS=()=>NET.m==2?RS:seats,cc=()=>S.act[S.cur],pn=c=>SS()[c].n,bot=()=>NET.m!=2&&!!seats[cc()].b,done=c=>S.rank.includes(c),rem=c=>NET.m==1&&seats[c].r!=null,mine=c=>NET.m==2?c==NET.me:!seats[c].b&&!rem(c);
@@ -142,9 +145,9 @@ function hud(msg){
   const t=msg||(S.over?'Game over':pn(cc())+(bot()?' is thinking…':"'s turn — roll!"));$('#msg').textContent=t;sync(t)}
 async function roll(){
   if(NET.m==2){if(mine(cc())&&!S.busy&&S.roll==null&&!S.over)NET.ws.send('{"t":"roll"}');return}
-  if(S.busy||S.roll!=null||S.over)return;S.busy=true;const d=$('#dice'),c=cc();hud(' ');d.classList.add('roll');if(NET.m==1&&A)A.broadcast('{"t":"x","k":"roll"}');
-  const iv=setInterval(()=>{d.textContent='⚀⚁⚂⚃⚄⚅'[Math.random()*6|0];snd(300+Math.random()*200,.03)},90);await wait(650);clearInterval(iv);d.classList.remove('roll');
-  const v=1+(Math.random()*6|0);S.roll=v;d.textContent='⚀⚁⚂⚃⚄⚅'[v-1];snd(600,.15);if(NET.m==1&&A)A.broadcast('{"t":"x","k":"v","v":'+v+'}');
+  if(S.busy||S.roll!=null||S.over)return;S.busy=true;if(A)A.vib(18);const d=$('#dice'),c=cc();hud(' ');d.classList.add('roll');if(NET.m==1&&A)A.broadcast('{"t":"x","k":"roll"}');
+  const iv=setInterval(()=>{d.querySelector('span').textContent='⚀⚁⚂⚃⚄⚅'[Math.random()*6|0];snd(300+Math.random()*200,.03)},90);await wait(650);clearInterval(iv);d.classList.remove('roll');
+  const v=1+(Math.random()*6|0);S.roll=v;d.querySelector('span').textContent='⚀⚁⚂⚃⚄⚅'[v-1];snd(600,.15);if(NET.m==1&&A)A.broadcast('{"t":"x","k":"v","v":'+v+'}');
   S.sixes=v==6?S.sixes+1:0;
   if(S.sixes==3){toast('Three sixes — turn lost');await wait(900);S.busy=false;S.sixes=0;return next(false)}
   const m=legal(c,v);
@@ -214,13 +217,13 @@ function lobbyC(){
  <div class=panel>${people}<div class=status-line><span class=status-dot></span> Connected to host · Waiting for start</div></div>
  <button class="action danger" onclick="netStop()">Leave room</button>`;
 }
-let tv;function tumble(on){const d=$('#dice');if(!d)return;clearInterval(tv);d.classList.toggle('roll',!!on);if(on)tv=setInterval(()=>{d.textContent=F[Math.random()*6|0]},90)}
+let tv;function tumble(on){const d=$('#dice');if(!d)return;clearInterval(tv);d.classList.toggle('roll',!!on);if(on)tv=setInterval(()=>{d.querySelector('span').textContent=F[Math.random()*6|0]},90)}
 function cmsg(m){
   if(m.t=='err'){toast(m.m);NET.ws.close();return}
   if(m.t=='lobby'){RS=m.seats;NET.me=m.me;S={};document.querySelectorAll('.ov').forEach(o=>o.remove());lobbyC();return}
   if(m.t=='start'){RS=m.seats;NET.me=m.me;document.querySelectorAll('.ov').forEach(o=>o.remove());S={act:m.act,t:[0,1,2,3].map(()=>[-1,-1,-1,-1]),cur:0,roll:null,sixes:0,busy:false,can:[],rank:[],el:[[],[],[],[]]};build();return}
   if(!S.act)return;
-  if(m.t=='x'){if(m.k=='roll')tumble(1);else if(m.k=='v'){tumble(0);$('#dice').textContent=F[m.v-1];snd(600,.15)}else if(m.k=='toast')toast(m.v);return}
+  if(m.t=='x'){if(m.k=='roll')tumble(1);else if(m.k=='v'){tumble(0);$('#dice').querySelector('span').textContent=F[m.v-1];snd(600,.15)}else if(m.k=='toast')toast(m.v);return}
   if(m.t=='s'){const ch=JSON.stringify(m.k)!=JSON.stringify(S.t);S.t=m.k;S.cur=m.c;S.roll=m.r;S.can=m.n;S.rank=m.q;S.busy=m.b;S.over=m.o;
     if(ch)snd(400,.05);upd();
     S.act.forEach(x=>S.el[x].forEach(e=>e.classList.remove('can')));if(S.can.length&&cc()==NET.me)S.can.forEach(i=>S.el[NET.me][i].classList.add('can'));
