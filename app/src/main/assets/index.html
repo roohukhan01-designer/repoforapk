@@ -100,7 +100,7 @@ input::placeholder{color:#9cadd1}
 .match-roster.bottom{margin:10px 0 0}
 .game-status{padding:12px 14px}
 @media(max-width:360px){.match-player{padding:7px;gap:6px}.match-avatar{width:34px;height:34px;flex-basis:34px;font-size:16px}.match-player-name{font-size:10px}}
-</style>
+
 /* ROOHU launch identity */
 #splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;background:radial-gradient(ellipse at 50% 38%,#263d70 0%,#17264b 43%,#101a37 100%);color:#fff;transition:opacity .45s ease,visibility .45s ease}
 #splash.hide{opacity:0;visibility:hidden;pointer-events:none}
@@ -119,6 +119,7 @@ input::placeholder{color:#9cadd1}
 .action,.go{background:linear-gradient(135deg,#ffe18a,#f5b83d 55%,#dc851c);color:#422706;box-shadow:0 8px 22px #b779263d;border:1px solid #ffe9ae}
 .action.secondary{background:#26375d;border-color:#52638d;color:#eef2ff}
 button:focus-visible,input:focus-visible{outline-color:#f3c96f}
+</style>
 </head><body><div id="app"></div><div id="splash" aria-label="Ludo Night loading"><div class="splash-mark"><svg viewBox="0 0 100 100" role="img" aria-label="Ludo board icon"><rect x="8" y="8" width="84" height="84" rx="12" fill="#fff"/><path d="M12 12h38v38H12z" fill="#e84b57"/><path d="M50 12h38v38H50z" fill="#24b875"/><path d="M12 50h38v38H12z" fill="#3686ee"/><path d="M50 50h38v38H50z" fill="#f4bd32"/><path d="M50 38 62 50 50 62 38 50z" fill="#fff"/><circle cx="31" cy="31" r="7" fill="#fff"/><circle cx="69" cy="31" r="7" fill="#fff"/><circle cx="31" cy="69" r="7" fill="#fff"/><circle cx="69" cy="69" r="7" fill="#fff"/></svg></div><div class="splash-title">LUDO NIGHT</div><div class="splash-sub">ROYAL BOARD • LIVE PLAY</div><div class="splash-loader"></div><div class="splash-credit">BY ROOHU</div></div>
 <script>
 const C=[{n:'Ruby',s:'●'},{n:'Emerald',s:'▲'},{n:'Amber',s:'■'},{n:'Sapphire',s:'◆'}],COL=['#ef4b5a','#27b97a','#f5b82e','#3d8bfd'];
@@ -309,5 +310,5 @@ function cmsg(m){
     S.act.forEach(x=>S.el[x].forEach(e=>e.classList.remove('can')));if(S.can.length&&cc()==NET.me)S.can.forEach(i=>S.el[NET.me][i].classList.add('can'));
     hud(m.m);if(m.o&&!S.shown){S.shown=1;end()}}}
 lobby();
-window.addEventListener('load',()=>setTimeout(()=>document.getElementById('splash')?.classList.add('hide'),1450));
+const splash=document.getElementById('splash');if(splash){setTimeout(()=>splash.classList.add('hide'),1350);setTimeout(()=>splash.remove(),2200);}
 </script></body></html>
