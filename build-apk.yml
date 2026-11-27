@@ -1,0 +1,50 @@
+name: Build Ludo Night APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Check game JavaScript syntax
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("app/src/main/assets/index.html").read_text()
+          script = re.search(r"<script>(.*?)</script>", html, re.S)
+          if not script:
+              raise SystemExit("Game script was not found")
+          Path("/tmp/ludo-game.js").write_text(script.group(1))
+          PY
+          node --check /tmp/ludo-game.js
+
+      - name: Build debug APK
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: LudoNight-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
