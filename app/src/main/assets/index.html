@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ludo Night — Classic Board Game</title>
+<style>
+:root{--bg:#080f1d;--panel:#101c2d;--panel2:#14243a;--ink:#f3f7fb;--muted:#91a4b9;--line:#263b53;--green:#29d391;--shadow:0 18px 48px #0006;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:radial-gradient(ellipse at 50% -20%,#1b3850 0,transparent 48%),var(--bg);color:var(--ink);font-family:Inter,Roboto,"Segoe UI",system-ui,sans-serif;font-size:15px;-webkit-tap-highlight-color:transparent}
+#app{max-width:560px;min-height:100%;margin:0 auto;padding:18px 16px calc(28px + env(safe-area-inset-bottom,0px))}button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulation}button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.brandbar{display:flex;align-items:center;justify-content:space-between;margin:2px 0 22px}.brand{display:flex;align-items:center;gap:11px}.brandmark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#35e3a2,#07875f);display:grid;place-items:center;color:#062719;font-size:24px;font-weight:900}.brandname{font-size:20px;font-weight:850;letter-spacing:-.5px}.brandmeta{font-size:11px;color:var(--muted);letter-spacing:1.7px;text-transform:uppercase;margin-top:2px}.profile-pill{border:1px solid var(--line);background:#102034;border-radius:99px;padding:8px 12px;color:var(--muted);font-size:11px;font-weight:700}
+.hero{padding:24px 20px;border:1px solid #31506a;background:linear-gradient(135deg,#16354a,#10283b 55%,#12243a);border-radius:24px;box-shadow:var(--shadow);position:relative;overflow:hidden;margin-bottom:20px}.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #5de7b322;border-radius:50%;right:-62px;top:-60px;box-shadow:0 0 0 18px #5de7b310,0 0 0 38px #5de7b308}.eyebrow{color:#72e7bb;font-size:10px;letter-spacing:1.8px;text-transform:uppercase;font-weight:800}.hero h1{font-size:32px;line-height:1.08;letter-spacing:-1.1px;margin:9px 0;max-width:300px}.hero p{color:#b6c8d8;line-height:1.5;margin:0;max-width:330px;font-size:13px}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:22px 2px 12px}.section-head h2{font-size:17px;margin:0}.section-head span{color:var(--muted);font-size:10px}.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.feature{min-height:126px;text-align:left;padding:16px;border-radius:18px;background:linear-gradient(145deg,#152940,#101d30);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 8px 20px #0002}.feature:active{transform:scale(.98)}.feature .ico{font-size:22px;width:42px;height:42px;border-radius:13px;background:#203b50;display:grid;place-items:center}.feature strong{font-size:14px;display:block;margin-top:12px}.feature small{font-size:11px;color:var(--muted);display:block;margin-top:4px;line-height:1.35}.feature.primary{border-color:#27775d;background:linear-gradient(145deg,#164b3e,#112d35)}
+.panel{background:linear-gradient(150deg,#13243a,#0f1c2e);border:1px solid var(--line);border-radius:20px;padding:17px;margin:12px 0;box-shadow:0 9px 28px #0002}.panel-title{font-size:15px;font-weight:800;margin:0 0 5px}.panel-copy{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 14px}.nav{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:4;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:#0b1726ed;border:1px solid #2b4055;border-radius:18px;padding:7px;margin:24px 0 0;backdrop-filter:blur(16px);box-shadow:0 12px 32px #0008}.nav button{background:transparent;color:#8195aa;border-radius:12px;padding:8px 2px;font-size:10px;font-weight:750;display:flex;align-items:center;flex-direction:column;gap:4px}.nav button span{font-size:18px;line-height:1}.nav button.active{background:#183b3a;color:#6ce5b6}
+.page-title{display:flex;align-items:center;gap:12px;margin:8px 0 18px}.back{width:38px;height:38px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-size:21px}.page-title h1{font-size:23px;margin:0}.page-title p{font-size:12px;color:var(--muted);margin:4px 0 0}.field-label{font-size:10px;color:#a9bbcd;font-weight:800;letter-spacing:.8px;text-transform:uppercase;display:block;margin:14px 0 7px}input,select{width:100%;background:#0a1727;border:1px solid #30465d;border-radius:12px;color:var(--ink);padding:13px 14px;font:inherit;font-size:14px;min-width:0}input::placeholder{color:#637991}
+.action{width:100%;border-radius:14px;padding:14px 16px;font-size:14px;font-weight:850;background:linear-gradient(135deg,#36dfa1,#13a979);color:#052519;box-shadow:0 8px 22px #16bc8530;margin-top:12px}.action.secondary{background:#1a3047;color:#e8f2fb;border:1px solid #34516b;box-shadow:none}.action.danger{background:#3a202b;color:#ff9eaa;border:1px solid #673747;box-shadow:none}.action:disabled{opacity:.38}.action-row{display:flex;gap:9px}.action-row .action{flex:1}.seat{display:flex;align-items:center;gap:10px;background:#0e1b2c;border:1px solid #2b4056;border-radius:14px;padding:10px;margin:9px 0}.seat.empty{border-style:dashed;color:#8195aa;padding:14px}.dot{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,#13243a);color:var(--c);font-size:17px;font-weight:900;flex-shrink:0}.seat input{flex:1;min-width:0;border:0;background:transparent;padding:7px 3px;font-weight:750}.tag{font-size:10px;background:#20364b;color:#b7c9d9;border-radius:99px;padding:5px 9px;font-weight:800;white-space:nowrap}button.tag{border:1px solid #3b526a}.x{background:transparent;color:#9aaabd;font-size:17px;padding:6px}.go{width:100%;background:linear-gradient(135deg,#36dfa1,#13a979);color:#052519;font-weight:900;font-size:17px;border-radius:15px;padding:15px}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:12px}.ghost{background:#14263a;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:750;font-size:12px}.chips{flex:1;display:flex;gap:6px;overflow-x:auto;justify-content:center}.chip{white-space:nowrap;font-size:10px;font-weight:800;padding:6px 9px;border-radius:99px;background:#172b40;border:1px solid transparent;opacity:.55}.chip.on{opacity:1;border-color:var(--c);background:#1d3449}.chip.done{text-decoration:line-through}#bd{width:100%;height:auto;display:block;border-radius:18px;border:5px solid #dbe6ed;box-shadow:0 16px 36px #0008;background:#fff}.tk{transition:transform .16s ease-out;cursor:default}.tk text{font-size:.38px;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none;font-weight:900}.ring{fill:none;stroke:#fff;stroke-width:.09;opacity:0}.tk.can{cursor:pointer}.tk.can .ring{opacity:1;animation:pu .7s infinite alternate}@keyframes pu{to{opacity:.25;stroke-width:.2}}
+.game-status{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px;border:1px solid var(--line);border-radius:17px;background:#12243a;margin-top:14px}#msg{font-size:14px;font-weight:800;line-height:1.3}#dice{width:72px;height:72px;flex-shrink:0;border-radius:18px;background:#f5f7f8;color:#14243a;border:3px solid var(--c,#888);font-size:48px;line-height:1;padding:0;box-shadow:0 7px 18px #0003}#dice:disabled{opacity:.5}#dice.roll{animation:tum .18s linear infinite}@keyframes tum{to{transform:rotate(360deg) scale(.92)}}.game-note{text-align:center;color:var(--muted);font-size:10px;margin:10px 0}
+.ov{position:fixed;inset:0;background:#030913d9;display:flex;align-items:center;justify-content:center;padding:20px;z-index:5;backdrop-filter:blur(8px)}.mod{background:#14243a;border:1px solid #39516a;border-radius:22px;padding:22px;width:100%;max-width:380px;box-shadow:var(--shadow)}.mod h2{margin:0 0 10px;font-size:24px}.rk{display:flex;gap:10px;padding:7px 0;font-weight:750;font-size:16px}.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#e8f4f1;color:#10251f;padding:10px 17px;border-radius:99px;z-index:6;font-weight:800;font-size:12px;box-shadow:var(--shadow);white-space:nowrap;max-width:90vw}.status-line{display:flex;align-items:center;gap:8px;color:#8fa6ba;font-size:11px;margin-top:12px}.status-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #29d39120}.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.setting-row:last-child{border:0}.setting-row strong{font-size:13px}.setting-row small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.toggle{accent-color:var(--green);width:22px;height:22px}
+@media(min-width:520px){#app{padding-top:24px}.hero{padding:30px}.hero h1{font-size:37px}}@media(prefers-reduced-motion:reduce){.tk{transition:none}#dice.roll,.tk.can .ring{animation:none}}
+</style></head><body><div id="app"></div>
+<script>
+const C=[{n:'Ruby',s:'●'},{n:'Emerald',s:'▲'},{n:'Amber',s:'■'},{n:'Sapphire',s:'◆'}],COL=['#ef4b5a','#27b97a','#f5b82e','#3d8bfd'];
+const SEG=[[6,1,0,1,5],[5,6,-1,0,6],[0,7,0,1,2],[1,8,1,0,5],[6,9,0,1,6],[7,14,1,0,2],[8,13,0,-1,5],[9,8,1,0,6],[14,7,0,-1,2],[13,6,-1,0,5],[8,5,0,-1,6],[7,0,-1,0,2]];
+const PATH=[];SEG.forEach(([r,c,dr,dc,n])=>{for(let k=0;k<n;k++)PATH.push([r+dr*k,c+dc*k])});
+const HOME=[[7,1,0,1],[1,7,1,0],[7,13,0,-1],[13,7,-1,0]],ST=[0,13,26,39],YARD=[[0,0],[0,9],[9,9],[9,0]],SAFE=new Set([0,8,13,21,26,34,39,47]);
+const CEN=[[6.9,7.5],[7.5,6.9],[8.1,7.5],[7.5,8.1]];
+const $=s=>document.querySelector(s),app=$('#app'),wait=ms=>new Promise(r=>setTimeout(r,ms)),esc=s=>s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+let seats;try{seats=JSON.parse(localStorage.getItem('ludo'))}catch(e){}
+if(!Array.isArray(seats)||seats.length!=4)seats=[{on:1,n:'Player 1',b:0},{on:1,n:'Player 2',b:0},{on:0,n:'Player 3',b:0},{on:0,n:'Player 4',b:0}];
+seats[0].on=1;seats[0].b=0;seats.forEach(s=>delete s.r);
+const save=()=>{try{localStorage.setItem('ludo',JSON.stringify(seats))}catch(e){}};
+let mute=localStorage.getItem('ludoMute')==='1',ac,S={};const A=window.Android||null;let NET={m:0,me:-1,ws:null,ips:''},RS=null,lvl=+(localStorage.getItem('ludoLvl')||1);const F='⚀⚁⚂⚃⚄⚅',LV=['Easy','Normal','Hard'];
+function snd(f,d=.1){if(mute)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.stop(ac.currentTime+d)}catch(e){}}
+function toast(t){if(NET.m==1&&A)A.broadcast(JSON.stringify({t:'x',k:'toast',v:t}));const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),1400)}
+function modal(h){const o=document.createElement('div');o.className='ov';o.innerHTML='<div class="mod" role="dialog">'+h+'</div>';document.body.appendChild(o);return o}
+const seatRow=(s,i)=>s.on?`<div class=seat style="--c:${COL[i]}"><span class=dot>${C[i].s}</span><input value="${esc(s.n)}" maxlength=12 aria-label="Name for ${C[i].n} player" ${s.r!=null?'readonly':''} oninput="seats[${i}].n=this.value;save()">${i==0?'<span class=tag>Host</span>':(s.r!=null?'<span class=tag>📱 Online</span>':`<button class=tag onclick="seats[${i}].b^=1;save();lobby()" title="Switch between player and bot">${s.b?'Bot':'Player'}</button>`)+`<button class=x onclick="del(${i})" aria-label="Remove ${esc(s.n)}">✕</button>`}</div>`:`<div class="seat empty"><span class=dot style="--c:${COL[i]}">${C[i].s}</span>Open seat</div>`;
+
+let activeTab='home';
+function shell(content,tab=activeTab){
+  const nav=[['home','⌂','Home'],['local','♟','Local'],['host','◉','Host'],['join','↗','Join'],['settings','⚙','Settings']];
+  app.innerHTML=`<header class=brandbar><div class=brand><div class=brandmark>♟</div><div><div class=brandname>LUDO NIGHT</div><div class=brandmeta>Classic board · Real play</div></div></div><div class=profile-pill>● ${NET.m==1?'HOST ONLINE':NET.m==2?'ROOM CONNECTED':'OFFLINE READY'}</div></header>${content}<nav class=nav>${nav.map(([id,ic,label])=>`<button class="${tab==id?'active':''}" onclick="showTab('${id}')"><span>${ic}</span>${label}</button>`).join('')}</nav>`;
+}
+function pageHead(title,sub){return `<div class=page-title><button class=back onclick="showTab('home')">‹</button><div><h1>${title}</h1><p>${sub}</p></div></div>`}
+function showTab(tab){activeTab=tab;lobby()}
+function lobby(){
+ const n=seats.filter(s=>s.on).length,H=NET.m==1;let sv=null;try{sv=JSON.parse(localStorage.getItem('ludoSave'))}catch(e){}
+ const players=`${pageHead('Players & teams','Set up your table before the match')}
+ <div class=panel><div class=panel-title>Player seats</div><p class=panel-copy>Choose 2–4 players. Add people or let the AI fill an empty seat.</p>${seats.map(seatRow).join('')}
+ <div class=action-row><button class="action secondary" ${n>3?'disabled':''} onclick="add(0)">＋ Add player</button><button class="action secondary" ${n>3?'disabled':''} onclick="add(1)">＋ Add bot</button></div></div>
+ <div class=panel><div class=panel-title>AI difficulty</div><p class=panel-copy>Choose how challenging computer-controlled players should be.</p><div class=action-row>${LV.map((v,i)=>`<button class="action ${lvl==i?'':'secondary'}" onclick="lvl=${i};localStorage.setItem('ludoLvl',lvl);lobby()">${v}</button>`).join('')}</div></div>
+ <button class=go ${n<2?'disabled':''} onclick="start()">${H?'Start hosted match':'Start local match'} · ${n} players</button>${sv&&!H?'<button class="action secondary" onclick="resume()">↻ Resume saved match</button>':''}`;
+ const hostPage=`${pageHead('Host a room','Play with friends on the same Wi-Fi or hotspot')}
+ <div class=panel><div class=eyebrow>LOCAL NETWORK MULTIPLAYER</div><div class=panel-title style="font-size:20px;margin-top:8px">${H?'Your room is live':'Create a private room'}</div><p class=panel-copy>${H?'Share your local address with friends. They can join from the Join section.':'No account and no internet required. One phone hosts the match and controls the game.'}</p>
+ ${H?`<label class=field-label>Host address</label><input readonly value="${esc(NET.ips||'Waiting for network address…')}" onclick="this.select()"><div class=status-line><span class=status-dot></span> ${NET.ready?'Server active':'Starting server…'} · Port 8765</div><button class="action secondary" onclick="toast('Share the address above with your friends')">ⓘ Connection help</button><button class="action danger" onclick="netStop()">Stop hosting</button>`:`<button class=action onclick="host()">Start hosting</button><div class=status-line><span class=status-dot></span> Works over Wi-Fi or mobile hotspot</div>`}</div>
+ <div class=panel><div class=panel-title>How hosting works</div><p class=panel-copy>1. Start hosting on this phone.<br>2. Friends connect to the same Wi-Fi or hotspot.<br>3. They enter the address shown above in Join.<br>4. Add guests to seats, then start the hosted match from Players.</p><button class="action secondary" onclick="showTab('local')">Manage seats & start match</button></div>`;
+ const joinPage=`${pageHead('Join a room','Connect to a friend’s hosted game')}
+ <div class=panel><div class=eyebrow>JOIN OVER LOCAL NETWORK</div><div class=panel-title style="font-size:20px;margin-top:8px">Enter room details</div><p class=panel-copy>Connect to the same Wi-Fi or hotspot as the host. Ask the host for their IP address.</p>
+ <label class=field-label for=ip>Host IP address</label><input id=ip placeholder="Example: 192.168.43.1" inputmode=decimal value="${esc(localStorage.getItem('ludoIP')||'')}">
+ <label class=field-label for=jn>Your player name</label><input id=jn maxlength=12 placeholder="Enter your name" value="${esc(seats[0].n)}">
+ <button class=action onclick="join()">Connect to room</button><div class=status-line><span class=status-dot></span> Private connection · Same network required</div></div>
+ <div class=panel><div class=panel-title>Connection help</div><p class=panel-copy>Make sure both phones are connected to the same Wi-Fi network. If using a hotspot, connect the guest phone before joining.</p></div>`;
+ const settings=`${pageHead('Settings','Make the game feel right for you')}
+ <div class=panel><div class=panel-title>Game experience</div>
+ <div class=setting-row><div><strong>Sound effects</strong><small>Dice, movement and capture sounds</small></div><input class=toggle type=checkbox ${mute?'':'checked'} onchange="mute=!this.checked;localStorage.setItem('ludoMute',mute?'1':'0')"></div>
+ <div class=setting-row><div><strong>Bot difficulty</strong><small>Current level: ${LV[lvl]}</small></div><select style="width:126px" onchange="lvl=+this.value;localStorage.setItem('ludoLvl',lvl);lobby()">${LV.map((v,i)=>`<option value="${i}" ${lvl==i?'selected':''}>${v}</option>`).join('')}</select></div></div>
+ <div class=panel><div class=panel-title>Saved game</div><p class=panel-copy>Continue a match saved on this phone or clear the saved progress.</p><div class=action-row><button class="action secondary" onclick="resume()" ${sv?'':'disabled'}>Resume</button><button class="action danger" onclick="localStorage.removeItem('ludoSave');toast('Saved match cleared');lobby()">Clear save</button></div></div>
+ <div class=panel><div class=panel-title>About Ludo Night</div><p class=panel-copy>Classic Ludo for local play, computer opponents and same-network multiplayer. Designed to work offline.</p><div class=status-line>Version 1.2 · Android edition</div></div>`;
+ let content;
+ if(activeTab==='local')content=players;
+ else if(activeTab==='host')content=hostPage;
+ else if(activeTab==='join')content=joinPage;
+ else if(activeTab==='settings')content=settings;
+ else content=`<section class=hero><div class=eyebrow>YOUR GAME NIGHT STARTS HERE</div><h1>One board.<br>Everyone plays.</h1><p>Bring your friends together for a proper Ludo match. Play locally, challenge the bots or connect over your Wi-Fi.</p></section>
+ <div class=section-head><h2>Choose how to play</h2><span>SELECT A MODE</span></div>
+ <div class=feature-grid>
+ <button class="feature primary" onclick="showTab('local')"><span class=ico>♟</span><div><strong>Local game</strong><small>Pass the phone · 2–4 players</small></div></button>
+ <button class=feature onclick="showTab('host')"><span class=ico>◉</span><div><strong>Host a room</strong><small>Create a private Wi-Fi room</small></div></button>
+ <button class=feature onclick="showTab('join')"><span class=ico>↗</span><div><strong>Join a room</strong><small>Connect using host address</small></div></button>
+ <button class=feature onclick="showTab('settings')"><span class=ico>⚙</span><div><strong>Settings</strong><small>Sound, bots and saved games</small></div></button></div>
+ <div class=section-head><h2>Your table</h2><span>${n} / 4 SEATS</span></div>
+ <div class=panel><div class=panel-title>Current players</div><p class=panel-copy>${seats.filter(s=>s.on).map(s=>esc(s.n)+(s.b?' · Bot':'')).join('  •  ')}</p><button class="action secondary" onclick="showTab('local')">Manage players</button></div>${sv?'<button class="action secondary" onclick="resume()">↻ Continue saved match</button>':''}`;
+ shell(content,activeTab);bc('lobby');
+}
+function add(b){const i=seats.findIndex(s=>!s.on);if(i<0)return;seats[i]={on:1,n:b?'Bot '+C[i].n:'Player '+(i+1),b};save();lobby()}
+function del(i){if(seats[i].r!=null&&A)A.kick(seats[i].r);seats[i].on=0;delete seats[i].r;save();lobby()}
+function start(){
+  const used=new Set();
+  seats.forEach((s,i)=>{if(!s.on)return;let n=(s.n||'').trim()||'Player '+(i+1),b=n,k=2;while(used.has(n.toLowerCase()))n=b+' '+k++;used.add(n.toLowerCase());s.n=n});save();
+  S={act:seats.map((s,i)=>s.on?i:-1).filter(i=>i>=0),t:[0,1,2,3].map(()=>[-1,-1,-1,-1]),cur:0,roll:null,sixes:0,busy:false,can:[],rank:[],el:[[],[],[],[]]};
+  bc('start',{act:S.act});build()}
+function build(){
+  let cells='',st='';
+  PATH.forEach(([r,c],a)=>{const ci=ST.indexOf(a);cells+=`<rect x=${c} y=${r} width=1 height=1 fill="${ci>=0?COL[ci]:'#fff'}" stroke="#c9cbe0" stroke-width=".04"/>`;if(SAFE.has(a)&&ci<0)cells+=`<text x=${c+.5} y=${r+.55} font-size=".7" text-anchor="middle" dominant-baseline="central" fill="#9aa0c6">★</text>`});
+  HOME.forEach(([r,c,dr,dc],i)=>{for(let k=0;k<5;k++)cells+=`<rect x=${c+dc*k} y=${r+dr*k} width=1 height=1 fill="${COL[i]}" opacity=".85" stroke="#fff" stroke-width=".04"/>`});
+  let yards='';YARD.forEach(([r,c],i)=>{yards+=`<rect x=${c} y=${r} width=6 height=6 fill="${COL[i]}"/><rect x=${c+1} y=${r+1} width=4 height=4 rx=.6 fill="#fff"/>`;[[2,2],[2,4],[4,2],[4,4]].forEach(([a,b])=>yards+=`<circle cx=${c+b} cy=${r+a} r=.55 fill="${COL[i]}" opacity=".2"/>`)});
+  const cen=[[[6,6],[6,9]],[[6,6],[9,6]],[[9,6],[9,9]],[[6,9],[9,9]]].map((p,i)=>`<polygon points="${p[0]} ${p[1]} 7.5,7.5" fill="${COL[i]}"/>`).join('');
+  let tks='';[0,1,2,3].forEach(c=>{if(!S.act.includes(c))return;for(let i=0;i<4;i++)tks+=`<g class=tk id=t${c}${i} onclick="pick(${c},${i})"><circle class=ring r=".52"/><circle r=".36" fill="${COL[c]}" stroke="#fff" stroke-width=".07"/><text>${C[c].s}</text></g>`});
+  app.innerHTML=`<div class=top><button class=ghost onclick="leave()">‹ Exit</button><div id=chips class=chips></div><button class=ghost id=snd onclick="mute=!mute;localStorage.setItem('ludoMute',mute?'1':'0');this.textContent=mute?'🔇':'🔊'" aria-label="Toggle sound">${mute?'🔇':'🔊'}</button></div>
+  <svg id=bd viewBox="0 0 15 15"><rect width=15 height=15 fill="#fff"/>${yards}${cells}${cen}${tks}</svg>
+  <div class=game-status><div><div class=eyebrow>PLAYER TURN</div><div id=msg></div><div class=game-note>Tap the dice to roll · Select a highlighted token</div></div><button id=dice onclick="roll()" aria-label="Roll dice">⚀</button></div>`;
+  S.act.forEach(c=>{for(let i=0;i<4;i++)S.el[c][i]=$('#t'+c+i)});
+  upd();hud();if(bot())setTimeout(roll,800)}
+const SS=()=>NET.m==2?RS:seats,cc=()=>S.act[S.cur],pn=c=>SS()[c].n,bot=()=>NET.m!=2&&!!seats[cc()].b,done=c=>S.rank.includes(c),rem=c=>NET.m==1&&seats[c].r!=null,mine=c=>NET.m==2?c==NET.me:!seats[c].b&&!rem(c);
+function pos(c,i){const p=S.t[c][i];
+  if(p<0)return[YARD[c][1]+2+(i%2)*2,YARD[c][0]+2+(i>>1)*2];
+  if(p<=50){const a=PATH[(ST[c]+p)%52];return[a[1]+.5,a[0]+.5]}
+  if(p<56){const h=HOME[c],k=p-51;return[h[1]+h[3]*k+.5,h[0]+h[2]*k+.5]}
+  return[CEN[c][0]+(c%2?(i-1.5)*.1:0),CEN[c][1]+(c%2?0:(i-1.5)*.1)]}
+function upd(){const cnt={};
+  S.act.forEach(c=>{for(let i=0;i<4;i++){const p=S.t[c][i];if(p>=0&&p<56){const q=pos(c,i),k=q.join();(cnt[k]=cnt[k]||[]).push([c,i])}}});
+  S.act.forEach(c=>{for(let i=0;i<4;i++){let[x,y]=pos(c,i);const p=S.t[c][i];
+    if(p>=0&&p<56){const g=cnt[x+','+y];if(g.length>1){const k=g.findIndex(a=>a[0]==c&&a[1]==i);x+=(k-(g.length-1)/2)*.22}}
+    S.el[c][i].style.transform=`translate(${x}px,${y}px)`}});sync($('#msg').textContent)}
+function hud(msg){
+  $('#chips').innerHTML=S.act.map((c,k)=>`<span class="chip ${k==S.cur&&!S.over?'on':''} ${done(c)?'done':''}" style="--c:${COL[c]}">${esc(pn(c))}</span>`).join('');
+  const d=$('#dice');d.style.setProperty('--c',COL[cc()]);d.disabled=!!(S.busy||S.roll!=null||!mine(cc())||S.over);
+  const t=msg||(S.over?'Game over':pn(cc())+(bot()?' is thinking…':"'s turn — roll!"));$('#msg').textContent=t;sync(t)}
+async function roll(){
+  if(NET.m==2){if(mine(cc())&&!S.busy&&S.roll==null&&!S.over)NET.ws.send('{"t":"roll"}');return}
+  if(S.busy||S.roll!=null||S.over)return;S.busy=true;const d=$('#dice'),c=cc();hud(' ');d.classList.add('roll');if(NET.m==1&&A)A.broadcast('{"t":"x","k":"roll"}');
+  const iv=setInterval(()=>{d.textContent='⚀⚁⚂⚃⚄⚅'[Math.random()*6|0];snd(300+Math.random()*200,.03)},90);await wait(650);clearInterval(iv);d.classList.remove('roll');
+  const v=1+(Math.random()*6|0);S.roll=v;d.textContent='⚀⚁⚂⚃⚄⚅'[v-1];snd(600,.15);if(NET.m==1&&A)A.broadcast('{"t":"x","k":"v","v":'+v+'}');
+  S.sixes=v==6?S.sixes+1:0;
+  if(S.sixes==3){toast('Three sixes — turn lost');await wait(900);S.busy=false;S.sixes=0;return next(false)}
+  const m=legal(c,v);
+  if(!m.length){hud('No move possible');await wait(900);S.busy=false;return next(false)}
+  if(m.length==1||bot()){await wait(450);return move(c,bot()?best(c,m,v):m[0])}
+  S.busy=false;S.can=m;m.forEach(i=>S.el[c][i].classList.add('can'));hud('Tap a glowing token')}
+function legal(c,v){return[0,1,2,3].filter(i=>{const p=S.t[c][i];return p<56&&(p<0?v==6:p+v<=56)})}
+function thr(c,p){if(p<0||p>50)return 0;const a=(ST[c]+p)%52;if(SAFE.has(a))return 0;let n=0;S.act.forEach(d=>{if(d!=c)S.t[d].forEach(q=>{if(q>=0&&q<=50){const x=(a-(ST[d]+q)%52+52)%52;if(x>=1&&x<=6)n++}})});return n}
+function best(c,m,v){if(lvl==0)return m[Math.random()*m.length|0];let b=m[0],bs=-1e9;m.forEach(i=>{const p=S.t[c][i],np=p<0?0:p+v;let s=np*.3;if(lvl==2)s+=thr(c,p)*30-thr(c,np)*40;
+  if(np==56)s+=100;if(p<0)s+=40;if(np>50)s+=30;
+  if(np<=50){const a=(ST[c]+np)%52;if(SAFE.has(a))s+=25;else S.act.forEach(d=>{if(d!=c)S.t[d].forEach(q=>{if(q>=0&&q<=50&&(ST[d]+q)%52==a)s+=60})})}
+  if(s>bs){bs=s;b=i}});return b}
+function pick(c,i){if(NET.m==2){if(c==NET.me&&cc()==c&&S.can.includes(i)&&!S.busy)NET.ws.send(JSON.stringify({t:'pick',i}));return}if(rem(c))return;if(S.can.includes(i)&&c==cc()&&!S.busy)move(c,i)}
+async function move(c,i){
+  S.busy=true;S.can=[];S.act.forEach(x=>S.el[x].forEach(e=>e.classList.remove('can')));
+  if(S.t[c][i]<0){S.t[c][i]=0;upd();snd(520,.1);await wait(260)}
+  else for(let k=0;k<S.roll;k++){S.t[c][i]++;upd();snd(380+k*25,.05);await wait(170)}
+  const np=S.t[c][i];let cap=false;
+  if(np<=50){const a=(ST[c]+np)%52;if(!SAFE.has(a))S.act.forEach(d=>{if(d!=c)for(let j=0;j<4;j++){const q=S.t[d][j];if(q>=0&&q<=50&&(ST[d]+q)%52==a){S.t[d][j]=-1;cap=true}}})}
+  if(cap){A&&A.vib(70);snd(160,.3);toast('Captured!');await wait(150)}
+  upd();const fin=np==56;if(fin){snd(900,.25)}
+  if(S.t[c].every(p=>p==56)){S.rank.push(c);toast(pn(c)+' is home!')}
+  await wait(250);S.busy=false;next(S.roll==6||cap||fin)}
+function next(extra){
+  S.roll=null;if(S.act.length-S.rank.length<=1){S.act.forEach(c=>{if(!done(c))S.rank.push(c)});return end()}
+  if(!(extra&&!done(cc()))){S.sixes=0;do{S.cur=(S.cur+1)%S.act.length}while(done(cc()))}
+  sv();hud();if(bot())setTimeout(roll,700)}
+function end(){S.over=true;hud();try{localStorage.removeItem('ludoSave')}catch(e){}const cl=NET.m==2;const m=modal(`<h2>🏆 Results</h2>${S.rank.map((c,k)=>`<div class=rk><span style="color:${COL[c]}">${C[c].s}</span>${['1st','2nd','3rd','4th'][k]} — ${esc(pn(c))}</div>`).join('')}<div class=row>${cl?'':'<button class=btn2 id=rm>Rematch</button>'}<button class=btn2 id=mn>${cl?'Leave':'Menu'}</button></div>`);
+  if(!cl)m.querySelector('#rm').onclick=()=>{m.remove();start()};m.querySelector('#mn').onclick=()=>{m.remove();cl?netStop():lobby()}}
+function leave(){const m=modal(`<h2>Leave game?</h2><p class=sub>${NET.m?'Online games can’t be resumed.':'Progress is saved — resume it from the menu.'}</p><div class=row><button class=btn2 id=st>Keep playing</button><button class=btn2 id=lv>Leave</button></div>`);
+  m.querySelector('#st').onclick=()=>m.remove();m.querySelector('#lv').onclick=()=>{m.remove();if(NET.m==2)netStop();else{S.over=true;lobby()}}}
+window.onAndroidBack=()=>{const o=document.querySelector('.ov');if(o){o.remove();return true}if(S.act&&!S.over){leave();return true}if(NET.m==2){netStop();return true}return false};
+function sync(m){if(NET.m!=1||!A||!S.act)return;A.broadcast(JSON.stringify({t:'s',k:S.t,c:S.cur,r:S.roll,n:S.can,q:S.rank,o:S.over,b:S.busy,m}))}
+function bc(t,x){if(NET.m!=1||!A)return;const sl=seats.map(s=>({on:s.on,n:s.n,b:s.b}));seats.forEach((s,i)=>{if(s.on&&s.r!=null)A.sendTo(s.r,JSON.stringify(Object.assign({t,seats:sl,me:i},x)))})}
+function sv(){if(NET.m)return;try{localStorage.setItem('ludoSave',JSON.stringify({seats,act:S.act,t:S.t,cur:S.cur,rank:S.rank}))}catch(e){}}
+function resume(){let d;try{d=JSON.parse(localStorage.getItem('ludoSave'))}catch(e){}if(!d)return;seats=d.seats;save();S={act:d.act,t:d.t,cur:d.cur,roll:null,sixes:0,busy:false,can:[],rank:d.rank,el:[[],[],[],[]]};build()}
+function host(){if(!A){toast('Wi-Fi play needs the Android app');return}NET={m:1,me:0,ws:null,ips:'',ready:false};NET.ips=A.host();lobby()}
+function netStop(){const w=NET;NET={m:0,me:-1,ws:null,ips:'',ready:false};if(w.m==1&&A){A.stop();seats.forEach(s=>{if(s.r!=null){s.on=0;delete s.r}})}if(w.m==2&&w.ws)try{w.ws.close()}catch(e){}S={};document.querySelectorAll('.ov').forEach(o=>o.remove());save();lobby()}
+window.onNet=(id,ev,raw)=>{
+  if(NET.m==1&&ev=='ready'){NET.ready=true;NET.ips=raw||NET.ips;lobby();return}
+  if(NET.m==1&&ev=='error'){toast('Local room error: '+raw);if(!NET.ready){NET.m=0;NET.ready=false;S={};lobby()}return}
+  if(NET.m!=1)return;const i=seats.findIndex(s=>s.r===id);
+  if(ev=='close'){if(i<0)return;const s=seats[i];delete s.r;
+    if(S.act&&!S.over){s.b=1;toast(s.n+' left — bot took over');if(!S.busy&&cc()==i){if(S.roll==null)setTimeout(roll,500);else if(S.can.length)move(i,best(i,S.can,S.roll))}}else{s.on=0;lobby()}return}
+  if(ev!='msg')return;let m;try{m=JSON.parse(raw)}catch(e){return}
+  if(m.t=='join'){if(i>=0)return;const k=seats.findIndex(s=>!s.on);
+    if(S.act&&!S.over)return A.sendTo(id,'{"t":"err","m":"Game already started"}');
+    if(k<0)return A.sendTo(id,'{"t":"err","m":"Room is full"}');
+    seats[k]={on:1,n:String(m.n||'Guest').slice(0,12),b:0,r:id};lobby();return}
+  if(i<0||!S.act||S.over)return;
+  if(m.t=='roll'&&i==cc())roll();
+  else if(m.t=='pick'&&i==cc()&&!S.busy&&S.can.includes(m.i))move(i,m.i)};
+function joinUI(){showTab('join')}
+function join(){const ip=$('#ip').value.trim(),nm=$('#jn').value.trim()||'Guest';if(!ip){toast('Enter the host address');return}
+  try{localStorage.setItem('ludoIP',ip)}catch(e){}let ws;try{ws=new WebSocket('ws://'+ip+':8765')}catch(e){toast('Bad address');return}
+  NET={m:2,me:-1,ws,ips:''};toast('Connecting…');const to=setTimeout(()=>{if(ws.readyState!=1)ws.close()},6000);
+  ws.onopen=()=>{clearTimeout(to);ws.send(JSON.stringify({t:'join',n:nm}))};
+  ws.onclose=ws.onerror=()=>{if(NET.ws===ws){NET={m:0,me:-1,ws:null,ips:''};S={};toast('Disconnected');lobby()}};
+  ws.onmessage=e=>{try{cmsg(JSON.parse(e.data))}catch(x){}}}
+
+
+function lobbyC(){
+ const people=RS.map((s,i)=>s.on?`<div class=seat style="--c:${COL[i]}"><span class=dot>${C[i].s}</span><b style="flex:1">${esc(s.n)}</b>${i==NET.me?'<span class=tag>You</span>':s.b?'<span class=tag>Bot</span>':'<span class=tag>Player</span>'}</div>`:'').join('');
+ app.innerHTML=`<header class=brandbar><div class=brand><div class=brandmark>♟</div><div><div class=brandname>LUDO NIGHT</div><div class=brandmeta>Private room</div></div></div><div class=profile-pill>● CONNECTED</div></header>
+ <section class=hero><div class=eyebrow>CONNECTED SUCCESSFULLY</div><h1>You’re in<br>the game.</h1><p>Stay on this screen. The host will start the match when everyone is ready.</p></section>
+ <div class=section-head><h2>Players in this room</h2><span>${RS.filter(s=>s.on).length} / 4 SEATS</span></div>
+ <div class=panel>${people}<div class=status-line><span class=status-dot></span> Connected to host · Waiting for start</div></div>
+ <button class="action danger" onclick="netStop()">Leave room</button>`;
+}
+let tv;function tumble(on){const d=$('#dice');if(!d)return;clearInterval(tv);d.classList.toggle('roll',!!on);if(on)tv=setInterval(()=>{d.textContent=F[Math.random()*6|0]},90)}
+function cmsg(m){
+  if(m.t=='err'){toast(m.m);NET.ws.close();return}
+  if(m.t=='lobby'){RS=m.seats;NET.me=m.me;S={};document.querySelectorAll('.ov').forEach(o=>o.remove());lobbyC();return}
+  if(m.t=='start'){RS=m.seats;NET.me=m.me;document.querySelectorAll('.ov').forEach(o=>o.remove());S={act:m.act,t:[0,1,2,3].map(()=>[-1,-1,-1,-1]),cur:0,roll:null,sixes:0,busy:false,can:[],rank:[],el:[[],[],[],[]]};build();return}
+  if(!S.act)return;
+  if(m.t=='x'){if(m.k=='roll')tumble(1);else if(m.k=='v'){tumble(0);$('#dice').textContent=F[m.v-1];snd(600,.15)}else if(m.k=='toast')toast(m.v);return}
+  if(m.t=='s'){const ch=JSON.stringify(m.k)!=JSON.stringify(S.t);S.t=m.k;S.cur=m.c;S.roll=m.r;S.can=m.n;S.rank=m.q;S.busy=m.b;S.over=m.o;
+    if(ch)snd(400,.05);upd();
+    S.act.forEach(x=>S.el[x].forEach(e=>e.classList.remove('can')));if(S.can.length&&cc()==NET.me)S.can.forEach(i=>S.el[NET.me][i].classList.add('can'));
+    hud(m.m);if(m.o&&!S.shown){S.shown=1;end()}}}
+lobby();
+</script></body></html>
