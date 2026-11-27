@@ -48,13 +48,26 @@ class MainActivity : AppCompatActivity() {
             "window.onNet&&window.onNet(${JSONObject.quote(id)},${JSONObject.quote(ev)},${JSONObject.quote(msg)})", null)
     }
 
+    /**
+     * Return one usable private IPv4 address for the room invite.
+     * Returning every interface as a comma-separated string made the Join
+     * field unusable on phones with Wi-Fi, hotspot and VPN interfaces active.
+     */
     private fun localIps(): String = try {
-        NetworkInterface.getNetworkInterfaces().toList()
+        val addresses = NetworkInterface.getNetworkInterfaces().toList()
             .filter { it.isUp && !it.isLoopback }
             .flatMap { it.inetAddresses.toList() }
             .filterIsInstance<Inet4Address>()
-            .filter { it.isSiteLocalAddress }
-            .joinToString(", ") { it.hostAddress ?: "" }
+            .filter { it.isSiteLocalAddress && !it.isLinkLocalAddress }
+        addresses.sortedBy { address ->
+            val ip = address.hostAddress ?: ""
+            when {
+                ip.startsWith("192.168.") -> 0
+                ip.startsWith("10.") -> 1
+                ip.matches(Regex("^172\\.(1[6-9]|2[0-9]|3[01])\\..*")) -> 2
+                else -> 3
+            }
+        }.firstOrNull()?.hostAddress ?: ""
     } catch (e: Exception) { "" }
 
     inner class Bridge {
